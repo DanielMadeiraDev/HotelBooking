@@ -72,6 +72,7 @@
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
     <Content Include="index.aspx" />
+    <Content Include="schema.sql" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
