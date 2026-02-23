@@ -13,5 +13,10 @@ namespace HotelBooking
         {
 
         }
+
+        protected void BT_Search_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
