@@ -1,0 +1,38 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MainMasterpage.master.cs" Inherits="HotelBooking.MainMasterpage" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <nav class="bg-white shadow-md">
+                <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+                    <h1 class="text-2xl font-bold text-indigo-600">Hotel Booking</h1>
+
+                    <div class="space-x-6">
+                        <asp:HyperLink ID="HL_Home" runat="server" NavigateUrl="index.aspx" CssClass="text-gray-700 hover:text-indigo-600">Home</asp:HyperLink>
+                        <asp:HyperLink ID="HL_Hotels" runat="server" NavigateUrl="hotels.aspx" CssClass="text-gray-700 hover:text-indigo-600">Hotels</asp:HyperLink>
+                        <asp:HyperLink ID="HL_Login" runat="server" NavigateUrl="login.aspx" CssClass="text-gray-700 hover:text-indigo-600">Login</asp:HyperLink>
+                    </div>
+                </div>
+            </nav>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+
+            <footer class="bg-gray-800 text-gray-300 py-6 mt-10">
+                <div class="max-w-7xl mx-auto px-6 text-center">
+                    <p>© <%: DateTime.Now.Year %> HotelBooking. All rights reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
