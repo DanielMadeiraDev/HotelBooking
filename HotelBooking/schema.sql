@@ -16,6 +16,7 @@ CREATE TABLE Hotels (
 	[name] VARCHAR(100) NOT NULL,
     country VARCHAR(50) NOT NULL,
     stars INT NOT NULL CHECK(stars BETWEEN 1 AND 5),
+	imagePath VARCHAR(200) NOT NULL,
 
     FOREIGN KEY (managerId) REFERENCES Users(id)
 );
