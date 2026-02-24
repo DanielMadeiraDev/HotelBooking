@@ -26,7 +26,7 @@
                     </div>
 
                     <div class="flex flex-col justify-end">
-                        <asp:Button ID="BT_Search" runat="server" Text="Search" CssClass="bg-indigo-600 text-white rounded-lg p-3 hover:bg-indigo-700 transition duration-300" OnClick="BT_Search_Click" />
+                        <asp:Button ID="BT_Search" runat="server" Text="Search" CssClass="bg-indigo-600 text-white rounded-lg p-3 hover:bg-indigo-700 transition duration-300 cursor-pointer" OnClick="BT_Search_Click" />
                     </div>
                 </div>
             </div>
@@ -46,19 +46,12 @@
                     <img src='<%# Eval("imagePath") %>' class="w-full h-48 object-cover" />
 
                     <div class="p-6">
-                        <h4 class="text-xl font-semibold mb-2">
-                            <%# Eval("name") %>
-                        </h4>
+                        <h4 class="text-xl font-semibold mb-2"><%# Eval("name") %></h4>
 
-                        <p class="text-gray-600 mb-2">
-                            <%# Eval("country") %>
-                        </p>
+                        <p class="text-gray-600 mb-2"><%# Eval("country") %></p>
+                        <p class="text-yellow-500 mb-4">⭐ <%# Eval("stars") %> Stars</p>
 
-                        <p class="text-yellow-500 mb-4">
-                            ⭐ <%# Eval("stars") %> Stars
-                        </p>
-
-                        <asp:Button ID="BT_View" runat="server" Text="View More" CommandArgument='<%# Eval("id") %>' CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" OnCommand="BT_View_Command" />
+                        <asp:Button ID="BT_View" runat="server" Text="View More" CommandArgument='<%# Eval("id") %>' CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 cursor-pointer" OnCommand="BT_View_Command" />
                     </div>
                 </div>
             </ItemTemplate>
