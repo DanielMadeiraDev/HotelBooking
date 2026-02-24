@@ -51,30 +51,12 @@ namespace HotelBooking
         protected global::System.Web.UI.WebControls.Button BT_Search;
 
         /// <summary>
-        /// BT_View1 control.
+        /// RP_Hotels control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BT_View1;
-
-        /// <summary>
-        /// BT_View2 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BT_View2;
-
-        /// <summary>
-        /// BT_View3 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BT_View3;
+        protected global::System.Web.UI.WebControls.Repeater RP_Hotels;
     }
 }

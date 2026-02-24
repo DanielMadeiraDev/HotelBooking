@@ -36,41 +36,36 @@
     <section class="max-w-7xl mx-auto px-6 py-16">
         <h3 class="text-3xl font-bold text-gray-800 mb-10 text-center">Featured Hotels</h3>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <asp:Repeater ID="RP_Hotels" runat="server">
+            <HeaderTemplate>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            </HeaderTemplate>
 
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
-                <img src="#" class="w-full h-48 object-cover"/>
+            <ItemTemplate>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
+                    <img src='<%# Eval("imagePath") %>' class="w-full h-48 object-cover" />
 
-                <div class="p-6">
-                    <h4 class="text-xl font-semibold mb-2">Hotel 1</h4>
-                    <p class="text-gray-600 mb-4">A really interesting description of the hotel</p>
+                    <div class="p-6">
+                        <h4 class="text-xl font-semibold mb-2">
+                            <%# Eval("name") %>
+                        </h4>
 
-                    <asp:Button ID="BT_View1" runat="server" Text="View More" CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" />
+                        <p class="text-gray-600 mb-2">
+                            <%# Eval("country") %>
+                        </p>
+
+                        <p class="text-yellow-500 mb-4">
+                            ⭐ <%# Eval("stars") %> Stars
+                        </p>
+
+                        <asp:Button ID="BT_View" runat="server" Text="View More" CommandArgument='<%# Eval("id") %>' CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" OnCommand="BT_View_Command" />
+                    </div>
                 </div>
-            </div>
+            </ItemTemplate>
 
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
-                <img src="#" class="w-full h-48 object-cover"/>
-
-                <div class="p-6">
-                    <h4 class="text-xl font-semibold mb-2">Hotel 2</h4>
-                    <p class="text-gray-600 mb-4">A really interesting description of the hotel</p>
-
-                    <asp:Button ID="BT_View2" runat="server" Text="View More" CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" />
+            <FooterTemplate>
                 </div>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">
-                <img src="#" class="w-full h-48 object-cover"/>
-
-                <div class="p-6">
-                    <h4 class="text-xl font-semibold mb-2">Hotel 3</h4>
-                    <p class="text-gray-600 mb-4">A really interesting description of the hotel</p>
-
-                    <asp:Button ID="BT_View3" runat="server" Text="View More" CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700" />
-                </div>
-            </div>
-
-        </div>
+            </FooterTemplate>
+        </asp:Repeater>
     </section>
 </asp:Content>
