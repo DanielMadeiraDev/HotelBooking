@@ -40,7 +40,7 @@ namespace HotelBooking
         {
             int hotelId = Convert.ToInt32(e.CommandArgument);
 
-            //Response.Redirect($"Hotel.aspx?hotelId={hotelId}");
+            Response.Redirect($"Hotel.aspx?id={hotelId}");
         }
     }
 }
