@@ -5,7 +5,7 @@
 	[name] VARCHAR(100),
 	[password] VARCHAR(64),
 	salt INT,
-	[type] INT -- 0 admin, 1 user, 2 hotel manager
+	[type] INT -- 0 admin, 1 user, 2 hotel manager, 3 banned
 );
 
 CREATE TABLE Hotels (
@@ -16,7 +16,9 @@ CREATE TABLE Hotels (
 	[name] VARCHAR(100) NOT NULL,
     country VARCHAR(50) NOT NULL,
     stars INT NOT NULL CHECK(stars BETWEEN 1 AND 5),
+	rating FLOAT NOT NULL CHECK(rating BETWEEN 0 AND 5) DEFAULT 0,
 	imagePath VARCHAR(200) NOT NULL,
+	active BIT NOT NULL DEFAULT 1,
 
     FOREIGN KEY (managerId) REFERENCES Users(id)
 );
