@@ -49,8 +49,7 @@
                         <h4 class="text-xl font-semibold mb-2"><%# Eval("name") %></h4>
 
                         <p class="text-gray-600 mb-2"><%# Eval("country") %></p>
-                        <p class="text-yellow-500 mb-4">⭐ <%# Eval("stars") %> Stars</p>
-
+                        <p class="text-yellow-500 mb-4"><%# new string('★', Convert.ToInt32(Eval("stars"))) %></p>
                         <asp:Button ID="BT_View" runat="server" Text="View More" CommandArgument='<%# Eval("id") %>' CssClass="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 cursor-pointer" OnCommand="BT_View_Command" />
                     </div>
                 </div>

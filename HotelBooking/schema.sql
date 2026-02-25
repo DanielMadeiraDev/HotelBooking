@@ -5,7 +5,7 @@
 	[name] VARCHAR(100),
 	[password] VARCHAR(64),
 	salt INT,
-	[type] INT -- 0 admin, 1 user, 2 hotel manager
+	[type] INT -- 0 banned, 1 user, 2 hotel manager, 3 admin
 );
 
 CREATE TABLE Hotels (
@@ -16,7 +16,10 @@ CREATE TABLE Hotels (
 	[name] VARCHAR(100) NOT NULL,
     country VARCHAR(50) NOT NULL,
     stars INT NOT NULL CHECK(stars BETWEEN 1 AND 5),
+	rating FLOAT NOT NULL CHECK(rating BETWEEN 0 AND 5) DEFAULT 0,
 	imagePath VARCHAR(200) NOT NULL,
+	active BIT NOT NULL DEFAULT 1,
+	price MONEY NOT NULL,
 
     FOREIGN KEY (managerId) REFERENCES Users(id)
 );
@@ -29,7 +32,6 @@ CREATE TABLE Bookings (
 
 	checkIn DATE NOT NULL,
 	checkOut DATE NOT NULL,
-
 	numberOfGuests INT NOT NULL,
 	price MONEY NOT NULL,
 
