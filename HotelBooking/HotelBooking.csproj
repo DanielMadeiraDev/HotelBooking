@@ -72,6 +72,7 @@
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
     <Content Include="index.aspx" />
+    <Content Include="login.aspx" />
     <Content Include="schema.sql" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -84,6 +85,13 @@
     </Compile>
     <Compile Include="index.aspx.designer.cs">
       <DependentUpon>index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="login.aspx.cs">
+      <DependentUpon>login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="login.aspx.designer.cs">
+      <DependentUpon>login.aspx</DependentUpon>
     </Compile>
     <Compile Include="MainMasterpage.Master.cs">
       <DependentUpon>MainMasterpage.Master</DependentUpon>
