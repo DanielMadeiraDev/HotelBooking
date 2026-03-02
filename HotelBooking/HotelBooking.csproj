@@ -71,8 +71,10 @@
     <Content Include="App_Data\HotelBooking_log.ldf">
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
+    <Content Include="Images\Backgrounds\Sunset.jpg" />
     <Content Include="index.aspx" />
     <Content Include="login.aspx" />
+    <Content Include="Public\CSS\global.css" />
     <Content Include="schema.sql" />
     <Content Include="Web.config" />
   </ItemGroup>

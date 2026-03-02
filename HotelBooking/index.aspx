@@ -21,7 +21,7 @@
                     </div>
 
                     <div class="flex flex-col">
-                        <label for="TB_CheckIn" class="mb-1 text-sm font-medium text-gray-600">Check-Out</label>
+                        <label for="TB_CheckOut" class="mb-1 text-sm font-medium text-gray-600">Check-Out</label>
                         <asp:TextBox ID="TB_CheckOut" runat="server" TextMode="Date" CssClass="border rounded-lg p-3 w-full focus:ring-2 focus:ring-indigo-500" />
                     </div>
 
