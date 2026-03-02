@@ -14,14 +14,12 @@
 
         <div class="bg-black/20 rounded-2xl shadow-2xl backdrop-blur-2xl w-full max-w-md p-10 py-20 relative z-10">
 
-            <!-- Logo -->
             <div class="text-center mb-8">
                 <h2 class="text-white text-4xl font-bold">HotelBooking</h2>
             </div>
 
             <div class="space-y-6 px-3">
 
-                <!-- Email -->
                 <div class="transform transition-all duration-300 focus-within:scale-105">
                     <label for="TB_Email" class="block text-sm font-medium text-white mb-2">Email</label>
                     <asp:TextBox 
@@ -33,7 +31,6 @@
                         required="required" />
                 </div>
 
-                <!-- Password -->
                 <div class="transform transition-all duration-300 focus-within:scale-105">
                     <label for="TB_Password" class="block text-sm font-medium text-white mb-2">Password</label>
                     <asp:TextBox 
@@ -51,7 +48,6 @@
                     <asp:Label ID="LB_Error" runat="server" />
                 </asp:Panel>
 
-                <!-- Login Button -->
                 <asp:Button
                     ID="BT_Login"
                     runat="server"
