@@ -16,7 +16,42 @@ namespace HotelBooking
 
         protected void BT_Login_Click(object sender, EventArgs e)
         {
+            if (TB_Email.Text == "" || TB_Password.Text == "")
+            {
+                LB_Error.Text = "Please fill in all fields.";
+                return;
+            }
 
+            Classes.Users user = new Classes.Users();
+            user.email = TB_Email.Text;
+            user.password = TB_Password.Text;
+
+            if (user.verifyLogin() == false)
+            {
+                LB_Error.Text = "Incorrect email or password.";
+                return;
+            }
+
+            Session["email"] = user.email;
+            Session["type"] = user.type;
+            Session["id"] = user.id;
+            Session["name"] = user.name;
+
+            switch (user.type)
+            {
+                case 0:
+                    Response.Redirect("banned.aspx");
+                    break;
+                case 1:
+                    Response.Redirect("index.aspx");
+                    break;
+                case 2:
+                    Response.Redirect("manange.aspx");
+                    break;
+                case 3:
+                    Response.Redirect("admin.aspx");
+                    break;
+            }
         }
     }
 }

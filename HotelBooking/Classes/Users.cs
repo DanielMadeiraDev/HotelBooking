@@ -46,12 +46,11 @@ namespace HotelBooking.Classes
             type = int.Parse(data.Rows[0]["type"].ToString());
 
             return true;
-
         }
 
         public void Add()
         {
-            string sql = @"INSERT INTO Users (email, name, password, type, salt) VALUES(@email, @name, HASHBYTES('SHA2_512', CONCAT(@password, @salt)), @type, @salt";
+            string sql = @"INSERT INTO Users (email, name, password, type, salt) VALUES(@email, @name, HASHBYTES('SHA2_512', CONCAT(@password, @salt)), @type, @salt)";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
