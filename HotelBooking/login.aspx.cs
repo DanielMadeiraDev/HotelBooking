@@ -19,6 +19,7 @@ namespace HotelBooking
             if (TB_Email.Text == "" || TB_Password.Text == "")
             {
                 LB_Error.Text = "Please fill in all fields.";
+                LB_Error.Visible = true;
                 return;
             }
 
@@ -29,6 +30,7 @@ namespace HotelBooking
             if (user.verifyLogin() == false)
             {
                 LB_Error.Text = "Incorrect email or password.";
+                PN_Error.Visible = true;
                 return;
             }
 

@@ -50,7 +50,7 @@ namespace HotelBooking
                 Response.Redirect("index.aspx");
             } catch(Exception error)
             {
-                LB_Error.Visible = true;
+                PN_Error.Visible = true;
                 LB_Error.Text = error.ToString();
             }
         }
