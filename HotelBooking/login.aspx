@@ -12,7 +12,7 @@
 
     <form id="form1" runat="server" class="w-full flex items-center justify-center">
 
-        <div class="bg-black/20 rounded-2xl shadow-2xl backdrop-blur-2xl w-full max-w-md p-10 py-20 relative z-10">
+        <div class="bg-black/20 rounded-2xl shadow-2xl backdrop-blur-2xl w-full max-w-md p-10 py-10 relative z-10">
 
             <div class="text-center mb-8">
                 <h2 class="text-white text-4xl font-bold">HotelBooking</h2>

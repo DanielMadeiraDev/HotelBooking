@@ -75,6 +75,7 @@
     <Content Include="index.aspx" />
     <Content Include="login.aspx" />
     <Content Include="Public\CSS\global.css" />
+    <Content Include="register.aspx" />
     <Content Include="schema.sql" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -103,6 +104,13 @@
       <DependentUpon>MainMasterpage.Master</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="register.aspx.cs">
+      <DependentUpon>register.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="register.aspx.designer.cs">
+      <DependentUpon>register.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="MainMasterpage.Master" />
