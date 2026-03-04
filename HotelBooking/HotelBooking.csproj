@@ -71,7 +71,10 @@
     <Content Include="App_Data\HotelBooking_log.ldf">
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
+    <Content Include="dashboard.aspx" />
+    <Content Include="hotel.aspx" />
     <Content Include="Images\Backgrounds\Sunset.jpg" />
+    <Content Include="Images\Backgrounds\Wallpaper.png" />
     <Content Include="index.aspx" />
     <Content Include="login.aspx" />
     <Content Include="Public\CSS\global.css" />
@@ -82,6 +85,20 @@
   <ItemGroup>
     <Compile Include="Classes\Database.cs" />
     <Compile Include="Classes\Users.cs" />
+    <Compile Include="dashboard.aspx.cs">
+      <DependentUpon>dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="dashboard.aspx.designer.cs">
+      <DependentUpon>dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="hotel.aspx.cs">
+      <DependentUpon>hotel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="hotel.aspx.designer.cs">
+      <DependentUpon>hotel.aspx</DependentUpon>
+    </Compile>
     <Compile Include="index.aspx.cs">
       <DependentUpon>index.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
