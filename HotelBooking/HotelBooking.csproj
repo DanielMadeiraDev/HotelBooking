@@ -72,6 +72,7 @@
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
     <Content Include="Images\Backgrounds\Sunset.jpg" />
+    <Content Include="Images\Backgrounds\Wallpaper.png" />
     <Content Include="index.aspx" />
     <Content Include="login.aspx" />
     <Content Include="Public\CSS\global.css" />

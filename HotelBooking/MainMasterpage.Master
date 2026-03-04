@@ -4,35 +4,54 @@
 
 <html>
 <head runat="server">
-    <title></title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/Public/CSS/global.css" />
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body>
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white">
+    
     <form id="form1" runat="server">
-        <div>
-            <nav class="bg-white shadow-md">
-                <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <h1 class="text-2xl font-bold text-indigo-600">Hotel Booking</h1>
 
-                    <div class="space-x-6">
-                        <asp:HyperLink ID="HL_Home" runat="server" NavigateUrl="index.aspx" CssClass="text-gray-700 hover:text-indigo-600">Home</asp:HyperLink>
-                        <asp:HyperLink ID="HL_Hotels" runat="server" NavigateUrl="hotels.aspx" CssClass="text-gray-700 hover:text-indigo-600">Hotels</asp:HyperLink>
-                        <asp:HyperLink ID="HL_Login" runat="server" NavigateUrl="login.aspx" CssClass="text-gray-700 hover:text-indigo-600">Login</asp:HyperLink>
-                    </div>
+        <nav class="bg-white/10 backdrop-blur-md border-b border-white/20 shadow-lg">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+                <h1 class="text-2xl font-bold">Hotel Booking</h1>
+
+                <div class="flex gap-6 items-center">
+                    <asp:HyperLink ID="HL_Home" runat="server"
+                        NavigateUrl="index.aspx"
+                        CssClass="text-neutral-300 hover:text-white transition-colors duration-300">
+                        Home
+                    </asp:HyperLink>
+
+                    <asp:HyperLink ID="HL_Hotels" runat="server"
+                        NavigateUrl="hotels.aspx"
+                        CssClass="text-neutral-300 hover:text-white transition-colors duration-300">
+                        Hotels
+                    </asp:HyperLink>
+
+                    <asp:HyperLink ID="HL_Login" runat="server"
+                        NavigateUrl="login.aspx"
+                        CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent 
+                                  hover:border-white transition-all duration-300 hover:scale-105">
+                        Login
+                    </asp:HyperLink>
                 </div>
-            </nav>
+            </div>
+        </nav>
 
-            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
-            </asp:ContentPlaceHolder>
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+        </main>
 
-            <footer class="bg-gray-800 text-gray-300 py-6 mt-10">
-                <div class="max-w-7xl mx-auto px-6 text-center">
-                    <p>© <%: DateTime.Now.Year %> HotelBooking. All rights reserved.</p>
-                </div>
-            </footer>
-        </div>
+        <footer class="mt-16 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
+            <div class="max-w-7xl mx-auto px-6 text-center text-neutral-300 text-sm">
+                © <%: DateTime.Now.Year %> HotelBooking. All rights reserved.
+            </div>
+        </footer>
+
     </form>
+
 </body>
 </html>
