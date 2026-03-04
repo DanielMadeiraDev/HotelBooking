@@ -11,7 +11,7 @@ namespace HotelBooking
 {
 
 
-    public partial class index1
+    public partial class index
     {
 
         /// <summary>

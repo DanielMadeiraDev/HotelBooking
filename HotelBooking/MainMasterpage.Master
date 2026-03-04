@@ -31,12 +31,15 @@
                         Hotels
                     </asp:HyperLink>
 
-                    <asp:HyperLink ID="HL_Login" runat="server"
-                        NavigateUrl="login.aspx"
-                        CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent 
-                                  hover:border-white transition-all duration-300 hover:scale-105">
-                        Login
-                    </asp:HyperLink>
+                    <% if (Session["id"] != null) { %>
+
+                        <asp:HyperLink ID="HL_Dashboard" runat="server" NavigateUrl="dashboard.aspx" CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105"><%: Session["name"] %></asp:HyperLink>
+
+                    <% } else { %>
+
+                        <asp:HyperLink ID="HL_Login" runat="server" NavigateUrl="login.aspx" CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105">Login</asp:HyperLink>
+
+                    <% } %>
                 </div>
             </div>
         </nav>

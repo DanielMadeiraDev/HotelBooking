@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="index.aspx.cs" Inherits="HotelBooking.index1" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="index.aspx.cs" Inherits="HotelBooking.index" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>HotelBooking</title>
 </asp:Content>

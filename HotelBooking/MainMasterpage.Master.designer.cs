@@ -51,6 +51,15 @@ namespace HotelBooking
         protected global::System.Web.UI.WebControls.HyperLink HL_Hotels;
 
         /// <summary>
+        /// HL_Dashboard control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink HL_Dashboard;
+
+        /// <summary>
         /// HL_Login control.
         /// </summary>
         /// <remarks>
