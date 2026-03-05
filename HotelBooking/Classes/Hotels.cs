@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Web;
+
+namespace HotelBooking.Classes
+{
+    public class Hotels
+    {
+        Database database;
+
+        public int id;
+        public int managerId;
+        public string name;
+        public string country;
+        public int stars;
+        public decimal rating;
+        public string imagePath;
+        public int active;
+        public decimal price;
+
+        public Hotels()
+        {
+            database = new Database();
+        }
+        public bool GetHotel(int hotelId)
+        {
+            string sql = "SELECT * FROM hotels WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId}
+            };
+
+            DataTable data = database.returnSql(sql, parameters);
+
+            if (data.Rows.Count == 0)
+            {
+                return false; 
+            }
+
+            DataRow row = data.Rows[0];
+
+            id = Convert.ToInt32(row["id"]);
+            managerId = Convert.ToInt32(row["managerId"]);
+            name = row["name"].ToString();
+            country = row["country"].ToString();
+            stars = Convert.ToInt32(row["stars"]);
+            rating = Convert.ToDecimal(row["rating"]);
+            imagePath = row["imagePath"].ToString();
+            active = Convert.ToInt32(row["active"]);
+            price = Convert.ToDecimal(row["price"]);
+
+            return true;
+        }
+    }
+}
