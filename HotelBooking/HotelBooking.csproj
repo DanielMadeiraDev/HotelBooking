@@ -71,6 +71,7 @@
     <Content Include="App_Data\HotelBooking_log.ldf">
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
+    <Content Include="banned.aspx" />
     <Content Include="dashboard.aspx" />
     <Content Include="hotel.aspx" />
     <Content Include="Images\Backgrounds\Sunset.jpg" />
@@ -83,6 +84,13 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="banned.aspx.cs">
+      <DependentUpon>banned.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="banned.aspx.designer.cs">
+      <DependentUpon>banned.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Classes\Database.cs" />
     <Compile Include="Classes\Users.cs" />
     <Compile Include="dashboard.aspx.cs">
