@@ -11,31 +11,33 @@ namespace HotelBooking
     public partial class hotel : System.Web.UI.Page
     {
         Classes.Database database;
+        Classes.Ratings rating;
 
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
                 LoadHotel();
+                LoadRatings(GetHotelId());
             }
+        }
+
+        private int GetHotelId()
+        {
+            int id;
+
+            if (Request.QueryString["id"] == null || !int.TryParse(Request.QueryString["id"], out id))
+            {
+                Response.Redirect("index.aspx");
+                return -1;
+            }
+
+            return id;
         }
 
         private void LoadHotel()
         {
-            if (Request.QueryString["id"] == null)
-            {
-                Response.Redirect("index.aspx");
-                return;
-            }
-
-            int id;
-
-            // Check if the id is a valid int
-            if (!int.TryParse(Request.QueryString["id"], out id))
-            {
-                Response.Redirect("index.aspx");
-                return;
-            }
+            int id = GetHotelId();
 
             Classes.Hotels hotel = new Classes.Hotels();
             
@@ -51,6 +53,35 @@ namespace HotelBooking
             
             IMG_Hotel.ImageUrl = hotel.imagePath;
 
+        }
+        
+        private void LoadRatings(int hotelId)
+        {
+            Classes.Ratings rating = new Ratings();
+
+            RP_Ratings.DataSource = rating.GetRatingByHotel(hotelId);
+            RP_Ratings.DataBind();
+        }
+        protected void BT_SubmitRating_Click(object sender, EventArgs e)
+        {
+            if (Session["id"] == null)
+            {
+                Response.Redirect("login.aspx");
+                return;
+            }
+
+            Ratings rating = new Ratings();
+
+            rating.userId = Convert.ToInt32(Session["id"]);
+            rating.hotelId = GetHotelId();
+            rating.rating = Convert.ToInt32(DDL_Rating.SelectedValue);
+            rating.content = TB_Review.Text;
+
+            rating.Create();
+
+            Response.Redirect(Request.RawUrl);
+
+            //TODO: Modify the overall rating of the hotel after a new rating is added
         }
     }
 }

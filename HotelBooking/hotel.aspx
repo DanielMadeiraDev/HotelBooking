@@ -58,6 +58,54 @@
                         CssClass="mt-6 px-6 py-3 rounded-lg bg-white/20 border border-transparent hover:border-white transition-all duration-300 hover:scale-105 cursor-pointer"
                     />
 
+                    <h2 class="text-2xl font-bold mt-10 mb-4">Leave a Review</h2>
+
+                    <asp:DropDownList ID="DDL_Rating" runat="server"
+                        CssClass="bg-white/10 border border-white/20 rounded p-2 text-white">
+                        <asp:ListItem Value="5">★★★★★ (5)</asp:ListItem>
+                        <asp:ListItem Value="4">★★★★☆ (4)</asp:ListItem>
+                        <asp:ListItem Value="3">★★★☆☆ (3)</asp:ListItem>
+                        <asp:ListItem Value="2">★★☆☆☆ (2)</asp:ListItem>
+                        <asp:ListItem Value="1">★☆☆☆☆ (1)</asp:ListItem>
+                    </asp:DropDownList>
+
+                    <br /><br />
+
+                    <asp:TextBox ID="TB_Review" runat="server"
+                        TextMode="MultiLine"
+                        Rows="4"
+                        CssClass="w-full bg-white/10 border border-white/20 rounded p-3 text-white"
+                        placeholder="Write your review...">
+                    </asp:TextBox>
+
+                    <br /><br />
+
+                    <asp:Button ID="BT_SubmitRating" runat="server"
+                        Text="Submit Review"
+                        OnClick="BT_SubmitRating_Click"
+                        CssClass="px-4 py-2 bg-indigo-600 rounded hover:bg-indigo-700 transition" />
+
+                    <h2 class="text-2xl font-bold mt-10 mb-4">Reviews</h2>
+
+                    <asp:Repeater ID="RP_Ratings" runat="server">
+                        <ItemTemplate>
+                            <div class="bg-white/5 border border-white/10 rounded p-4 mb-4">
+            
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-bold"><%# Eval("name") %></span>
+                                    <span class="text-yellow-400">
+                                        <%# new string('★', Convert.ToInt32(Eval("rating"))) %>
+                                    </span>
+                                </div>
+
+                                <p class="text-neutral-300">
+                                    <%# Eval("content") %>
+                                </p>
+
+                            </div>
+                        </ItemTemplate>
+                    </asp:Repeater>
+
                 </div>
 
             </div>

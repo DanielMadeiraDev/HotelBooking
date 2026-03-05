@@ -30,7 +30,7 @@ CREATE TABLE Ratings (
 	userId INT NOT NULL,
 	hotelId INT NOT NULL,
 
-	rating FLOAT NOT NULL CHECK(rating BETWEEN 0 AND 5) DEFAULT 0,
+	rating INT NOT NULL CHECK(rating BETWEEN 0 AND 5) DEFAULT 0,
 	content TEXT NOT NULL,
 
 	FOREIGN KEY (userId) REFERENCES Users(id),
