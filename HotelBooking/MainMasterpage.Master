@@ -9,7 +9,7 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white">
+<body class="min-h-screen bg-gradient-to-br from-zinc-800 to-slate-900 text-white">
     
     <form id="form1" runat="server">
 

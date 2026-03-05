@@ -24,6 +24,19 @@ CREATE TABLE Hotels (
     FOREIGN KEY (managerId) REFERENCES Users(id)
 );
 
+CREATE TABLE Ratings (
+	id INT IDENTITY PRIMARY KEY,
+
+	userId INT NOT NULL,
+	hotelId INT NOT NULL,
+
+	rating INT NOT NULL CHECK(rating BETWEEN 0 AND 5) DEFAULT 0,
+	content TEXT NOT NULL,
+
+	FOREIGN KEY (userId) REFERENCES Users(id),
+	FOREIGN KEY (hotelId) REFERENCES Hotels(id)
+);
+
 CREATE TABLE Bookings (
 	id INT IDENTITY PRIMARY KEY,
 

@@ -71,19 +71,30 @@
     <Content Include="App_Data\HotelBooking_log.ldf">
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
+    <Content Include="banned.aspx" />
     <Content Include="dashboard.aspx" />
     <Content Include="hotel.aspx" />
     <Content Include="Images\Backgrounds\Sunset.jpg" />
     <Content Include="Images\Backgrounds\Wallpaper.png" />
     <Content Include="index.aspx" />
     <Content Include="login.aspx" />
+    <Content Include="logout.aspx" />
     <Content Include="Public\CSS\global.css" />
     <Content Include="register.aspx" />
     <Content Include="schema.sql" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="banned.aspx.cs">
+      <DependentUpon>banned.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="banned.aspx.designer.cs">
+      <DependentUpon>banned.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Classes\Database.cs" />
+    <Compile Include="Classes\Hotels.cs" />
+    <Compile Include="Classes\Ratings.cs" />
     <Compile Include="Classes\Users.cs" />
     <Compile Include="dashboard.aspx.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
@@ -112,6 +123,13 @@
     </Compile>
     <Compile Include="login.aspx.designer.cs">
       <DependentUpon>login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="logout.aspx.cs">
+      <DependentUpon>logout.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="logout.aspx.designer.cs">
+      <DependentUpon>logout.aspx</DependentUpon>
     </Compile>
     <Compile Include="MainMasterpage.Master.cs">
       <DependentUpon>MainMasterpage.Master</DependentUpon>

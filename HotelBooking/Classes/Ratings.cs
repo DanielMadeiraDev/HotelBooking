@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Web;
+
+namespace HotelBooking.Classes
+{
+    public class Ratings
+    {
+        Database database = new Database();
+
+        public int id;
+        public int userId;
+        public int hotelId;
+        public int rating;
+        public string content;
+
+        public Ratings()
+        {
+            Database database = new Database();
+        }
+
+        public void Create()
+        {
+            string sql = @"INSERT INTO Ratings (userId, hotelId, rating, content) VALUES (@userId, @hotelId, @rating, @content)";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@userId", SqlDbType = System.Data.SqlDbType.Int, Value = userId },
+                new SqlParameter() { ParameterName = "@hotelId", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId },
+                new SqlParameter() { ParameterName = "@rating", SqlDbType = System.Data.SqlDbType.Int, Value = rating },
+                new SqlParameter() { ParameterName = "@content", SqlDbType = System.Data.SqlDbType.VarChar, Value = content }
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
+        public DataTable GetRatingByHotel(int hotelId)
+        {
+            string sql = @"SELECT Ratings.rating, Ratings.content, Users.name FROM Ratings INNER JOIN Users ON Ratings.userId = Users.id WHERE hotelId = @hotelId";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@hotelId", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId }
+            };
+
+            return database.returnSql(sql, parameters);
+        }
+    }
+}
