@@ -58,32 +58,36 @@
                         CssClass="mt-6 px-6 py-3 rounded-lg bg-white/20 border border-transparent hover:border-white transition-all duration-300 hover:scale-105 cursor-pointer"
                     />
 
-                    <h2 class="text-2xl font-bold mt-10 mb-4">Leave a Review</h2>
+                    <asp:Panel ID="ReviewForm" runat="server">
 
-                    <asp:DropDownList ID="DDL_Rating" runat="server"
-                        CssClass="bg-white/10 border border-white/20 rounded p-2 text-white">
-                        <asp:ListItem Value="5">★★★★★ (5)</asp:ListItem>
-                        <asp:ListItem Value="4">★★★★☆ (4)</asp:ListItem>
-                        <asp:ListItem Value="3">★★★☆☆ (3)</asp:ListItem>
-                        <asp:ListItem Value="2">★★☆☆☆ (2)</asp:ListItem>
-                        <asp:ListItem Value="1">★☆☆☆☆ (1)</asp:ListItem>
-                    </asp:DropDownList>
+                        <h2 class="text-2xl font-bold mt-10 mb-4">Leave a Review</h2>
 
-                    <br /><br />
+                        <asp:DropDownList ID="DDL_Rating" runat="server"
+                            CssClass="bg-white/10 border border-white/20 rounded p-2 text-white">
+                            <asp:ListItem Value="5">★★★★★ (5)</asp:ListItem>
+                            <asp:ListItem Value="4">★★★★☆ (4)</asp:ListItem>
+                            <asp:ListItem Value="3">★★★☆☆ (3)</asp:ListItem>
+                            <asp:ListItem Value="2">★★☆☆☆ (2)</asp:ListItem>
+                            <asp:ListItem Value="1">★☆☆☆☆ (1)</asp:ListItem>
+                        </asp:DropDownList>
 
-                    <asp:TextBox ID="TB_Review" runat="server"
-                        TextMode="MultiLine"
-                        Rows="4"
-                        CssClass="w-full bg-white/10 border border-white/20 rounded p-3 text-white"
-                        placeholder="Write your review...">
-                    </asp:TextBox>
+                        <br /><br />
 
-                    <br /><br />
+                        <asp:TextBox ID="TB_Review" runat="server"
+                            TextMode="MultiLine"
+                            Rows="4"
+                            CssClass="w-full bg-white/10 border border-white/20 rounded p-3 text-white"
+                            placeholder="Write your review...">
+                        </asp:TextBox>
 
-                    <asp:Button ID="BT_SubmitRating" runat="server"
-                        Text="Submit Review"
-                        OnClick="BT_SubmitRating_Click"
-                        CssClass="px-4 py-2 bg-indigo-600 rounded hover:bg-indigo-700 transition" />
+                        <br /><br />
+
+                        <asp:Button ID="BT_SubmitRating" runat="server"
+                            Text="Submit Review"
+                            OnClick="BT_SubmitRating_Click"
+                            CssClass="px-4 py-2 bg-indigo-600 rounded hover:bg-indigo-700 transition" />
+
+                    </asp:Panel>
 
                     <h2 class="text-2xl font-bold mt-10 mb-4">Reviews</h2>
 
