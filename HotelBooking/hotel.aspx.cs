@@ -20,6 +20,18 @@ namespace HotelBooking
                 LoadHotel();
                 LoadRatings(GetHotelId());
             }
+
+            Ratings rating = new Ratings();
+
+            if (Session["id"] != null)
+            {
+                int userId = Convert.ToInt32(Session["id"]);
+                
+                if (rating.UserAlreadyLeftRating(userId, GetHotelId()))
+                {
+                    ReviewForm.Visible = false;
+                }
+            }
         }
 
         private int GetHotelId()

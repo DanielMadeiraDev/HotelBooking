@@ -48,5 +48,22 @@ namespace HotelBooking.Classes
 
             return database.returnSql(sql, parameters);
         }
+
+        public bool UserAlreadyLeftRating(int userId, int hotelId)
+        {
+            string sql = "SELECT COUNT(*) FROM Ratings WHERE userId = @userId AND hotelId = @hotelId";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@userId", SqlDbType = System.Data.SqlDbType.Int, Value = userId },
+                new SqlParameter() { ParameterName = "@hotelId", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId }
+            };
+
+            DataTable data = database.returnSql(sql, parameters);
+
+            int count = Convert.ToInt32(data.Rows[0][0]);
+
+            return count > 0;
+        }
     }
 }
