@@ -55,5 +55,12 @@ namespace HotelBooking.Classes
 
             return true;
         }
+
+        public DataTable GetAll()
+        {
+            string sql = "SELECT * FROM Hotels WHERE active = 1";
+
+            return database.returnSql(sql);
+        }
     }
 }

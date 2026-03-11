@@ -74,6 +74,7 @@
     <Content Include="banned.aspx" />
     <Content Include="dashboard.aspx" />
     <Content Include="hotel.aspx" />
+    <Content Include="hotels.aspx" />
     <Content Include="Images\Backgrounds\Sunset.jpg" />
     <Content Include="Images\Backgrounds\Wallpaper.png" />
     <Content Include="index.aspx" />
@@ -109,6 +110,13 @@
     </Compile>
     <Compile Include="hotel.aspx.designer.cs">
       <DependentUpon>hotel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="hotels.aspx.cs">
+      <DependentUpon>hotels.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="hotels.aspx.designer.cs">
+      <DependentUpon>hotels.aspx</DependentUpon>
     </Compile>
     <Compile Include="index.aspx.cs">
       <DependentUpon>index.aspx</DependentUpon>
