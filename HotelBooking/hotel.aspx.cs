@@ -107,5 +107,22 @@ namespace HotelBooking
 
             //TODO: Modify the overall rating of the hotel after a new rating is added
         }
+
+        protected void BT_Book_Click(object sender, EventArgs e)
+        {
+            if (Session["id"] == null)
+            {
+                Response.Redirect("login.aspx");
+                return;
+            }
+
+            DateTime checkIn = Convert.ToDateTime(TB_CheckIn.Text);
+            DateTime checkOut = Convert.ToDateTime(TB_CheckOut.Text);
+
+            if (checkOut <= checkIn)
+            {
+                //TODO
+            }
+        }
     }
 }

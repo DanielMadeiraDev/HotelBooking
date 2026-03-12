@@ -55,6 +55,7 @@
                         ID="BT_Book"
                         runat="server"
                         Text="Book Now"
+                        OnClick="BT_Book_Click"
                         CssClass="mt-6 px-6 py-3 rounded-lg bg-white/20 border border-transparent hover:border-white transition-all duration-300 hover:scale-105 cursor-pointer"
                     />
 

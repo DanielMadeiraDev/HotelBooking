@@ -102,6 +102,7 @@
     <Compile Include="bookings.aspx.designer.cs">
       <DependentUpon>bookings.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Classes\Bookings.cs" />
     <Compile Include="Classes\Database.cs" />
     <Compile Include="Classes\Hotels.cs" />
     <Compile Include="Classes\Ratings.cs" />

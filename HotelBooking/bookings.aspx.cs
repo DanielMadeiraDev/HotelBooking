@@ -11,7 +11,24 @@ namespace HotelBooking
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["id"] == null)
+            {
+                Response.Redirect("login.aspx");
+                return;
+            }
 
+            if (!IsPostBack)
+            {
+                LoadBookings();
+            }
+        }
+
+        private void LoadBookings()
+        {
+            Classes.Bookings booking = new Classes.Bookings();
+
+            RP_Bookings.DataSource = booking.GetBookingsByUser(Convert.ToInt32(Session["id"]));
+            RP_Bookings.DataBind();
         }
     }
 }
