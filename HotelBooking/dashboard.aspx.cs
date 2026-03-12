@@ -7,7 +7,7 @@ using System.Web.UI.WebControls;
 
 namespace HotelBooking
 {
-    public partial class dashboard : System.Web.UI.Page
+    public partial class dashboard_page : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -29,6 +29,46 @@ namespace HotelBooking
                 Response.Redirect("banned.aspx");
                 return;
             }
+
+            switch (type)
+            {
+                case 1:
+                    PN_User.Visible = true;
+                    break;
+                case 2:
+                    PN_Manager.Visible = true;
+                    LoadManagerHotels();
+                    break;
+                case 3:
+                    PN_Admin.Visible = true;
+                    LoadAllHotels();
+                    LoadUsers();
+                    break;
+            }
+        }
+
+        private void LoadManagerHotels()
+        {
+            Classes.Hotels hotel = new Classes.Hotels();
+
+            RP_ManagerHotels.DataSource = hotel.GetByManager(Convert.ToInt32(Session["id"]));
+            RP_ManagerHotels.DataBind();
+        }
+
+        private void LoadAllHotels()
+        {
+            Classes.Hotels hotel = new Classes.Hotels();
+
+            RP_AllHotels.DataSource = hotel.GetAll();
+            RP_AllHotels.DataBind();
+        }
+
+        private void LoadUsers()
+        {
+            Classes.Users user = new Classes.Users();
+
+            RP_Users.DataSource = user.GetAll();
+            RP_Users.DataBind();
         }
     }
 }

@@ -1,0 +1,43 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="edit-profile.aspx.cs" Inherits="HotelBooking.dashboard.edit_profile" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <title>Edit Profile</title>
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="max-w-xl mx-auto bg-white/10 backdrop-blur-md border border-white/10 rounded-xl p-8">
+
+    <h1 class="text-2xl font-bold mb-6">Edit Profile</h1>
+
+    <asp:Label ID="LB_Error" runat="server" CssClass="text-red-400 mb-4 block" Visible="false"></asp:Label>
+
+    <div class="mb-4">
+    <label class="block mb-1 text-sm">Email</label>
+
+    <asp:TextBox ID="TB_Email" runat="server"
+    CssClass="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"
+    Enabled="false"/>
+    </div>
+
+    <div class="mb-4">
+    <label class="block mb-1 text-sm">Name</label>
+
+    <asp:TextBox ID="TB_Name" runat="server"
+    CssClass="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"/>
+    </div>
+
+    <div class="mb-6">
+    <label class="block mb-1 text-sm">New Password</label>
+
+    <asp:TextBox ID="TB_Password" runat="server" TextMode="Password"
+    CssClass="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"/>
+    </div>
+
+    <asp:Button
+    ID="BT_Save"
+    runat="server"
+    Text="Save Changes"
+    OnClick="BT_Save_Click"
+    CssClass="w-full bg-white/30 p-6 rounded-xl border border-white/10 hover:scale-105 cursor-pointer transition"
+    />
+
+    </div>
+</asp:Content>

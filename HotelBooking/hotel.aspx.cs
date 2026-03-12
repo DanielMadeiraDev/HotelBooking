@@ -21,16 +21,29 @@ namespace HotelBooking
                 LoadRatings(GetHotelId());
             }
 
+            int userId = Convert.ToInt32(Session["id"]);
+
+            Classes.Users user = new Classes.Users();
+            int type = user.userType(userId);
+
+            if (type == 0)
+            {
+                Response.Redirect("banned.aspx");
+                return;
+            }
+
             Ratings rating = new Ratings();
 
             if (Session["id"] != null)
             {
-                int userId = Convert.ToInt32(Session["id"]);
-                
                 if (rating.UserAlreadyLeftRating(userId, GetHotelId()))
                 {
                     ReviewForm.Visible = false;
                 }
+            }
+            else
+            {
+                ReviewForm.Visible = false;
             }
         }
 

@@ -9,7 +9,7 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-zinc-800 to-slate-900 text-white">
+<body class="min-h-screen bg-black bg-[url('/Images/Backgrounds/Wallpaper.png')] text-white">
     
     <form id="form1" runat="server">
 
@@ -48,7 +48,7 @@
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
         </main>
 
-        <footer class="mt-16 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
+        <footer class="mb-0 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
             <div class="max-w-7xl mx-auto px-6 text-center text-neutral-300 text-sm">
                 © <%: DateTime.Now.Year %> HotelBooking. All rights reserved.
             </div>

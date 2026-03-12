@@ -73,6 +73,7 @@
     </Content>
     <Content Include="banned.aspx" />
     <Content Include="dashboard.aspx" />
+    <Content Include="dashboard\edit-profile.aspx" />
     <Content Include="hotel.aspx" />
     <Content Include="hotels.aspx" />
     <Content Include="Images\Backgrounds\Sunset.jpg" />
@@ -103,6 +104,13 @@
     </Compile>
     <Compile Include="dashboard.aspx.designer.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dashboard\edit-profile.aspx.cs">
+      <DependentUpon>edit-profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="dashboard\edit-profile.aspx.designer.cs">
+      <DependentUpon>edit-profile.aspx</DependentUpon>
     </Compile>
     <Compile Include="hotel.aspx.cs">
       <DependentUpon>hotel.aspx</DependentUpon>

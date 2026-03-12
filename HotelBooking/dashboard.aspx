@@ -1,7 +1,141 @@
-﻿<%@ Page Title="Dashboard" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="dashboard.aspx.cs" Inherits="HotelBooking.dashboard" %>
+﻿<%@ Page Title="Dashboard" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="dashboard.aspx.cs" Inherits="HotelBooking.dashboard_page" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Dashboard - HotelBooking</title>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <p>a</p>
+    <h1 class="text-3xl font-bold mb-8">Dashboard</h1>
+
+    <!-- USER DASHBOARD -->
+    <asp:Panel ID="PN_User" runat="server" Visible="false">
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+    <a href="dashboard/edit-profile.aspx"
+    class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+    <h2 class="text-xl font-semibold mb-2">Edit Profile</h2>
+    <p class="text-neutral-300">Update your account information</p>
+    </a>
+
+    <a href="bookings.aspx"
+    class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+    <h2 class="text-xl font-semibold mb-2">View Bookings</h2>
+    <p class="text-neutral-300">See your hotel reservations</p>
+    </a>
+
+    </div>
+
+    </asp:Panel>
+
+
+    <!-- MANAGER DASHBOARD -->
+    <asp:Panel ID="PN_Manager" runat="server" Visible="false">
+
+    <h2 class="text-2xl font-semibold mb-6">Your Hotels</h2>
+
+    <asp:Repeater ID="RP_ManagerHotels" runat="server">
+
+    <HeaderTemplate>
+    <div class="grid md:grid-cols-3 gap-6">
+    </HeaderTemplate>
+
+    <ItemTemplate>
+
+    <div class="bg-white/10 p-5 rounded-xl border border-white/10">
+
+    <h3 class="text-lg font-semibold mb-2">
+    <%# Eval("name") %>
+    </h3>
+
+    <p class="text-neutral-300 mb-4">
+    <%# Eval("country") %>
+    </p>
+
+    <a href='editHotel.aspx?id=<%# Eval("id") %>'
+    class="px-4 py-2 bg-white/20 rounded-lg hover:border-white border border-transparent">
+    Edit Hotel
+    </a>
+
+    </div>
+
+    </ItemTemplate>
+
+    <FooterTemplate>
+    </div>
+    </FooterTemplate>
+
+    </asp:Repeater>
+
+    </asp:Panel>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <asp:Panel ID="PN_Admin" runat="server" Visible="false">
+
+    <div class="flex justify-between mb-6">
+
+    <h2 class="text-2xl font-semibold">All Hotels</h2>
+
+    <a href="createHotel.aspx"
+    class="px-4 py-2 bg-white/20 rounded-lg border border-transparent hover:border-white">
+    Create Hotel
+    </a>
+
+    </div>
+
+    <asp:Repeater ID="RP_AllHotels" runat="server">
+
+    <HeaderTemplate>
+    <div class="grid md:grid-cols-3 gap-6">
+    </HeaderTemplate>
+
+    <ItemTemplate>
+
+    <div class="bg-white/10 p-5 rounded-xl border border-white/10">
+
+    <h3 class="text-lg font-semibold mb-2">
+    <%# Eval("name") %>
+    </h3>
+
+    <p class="text-neutral-300 mb-3">
+    <%# Eval("country") %>
+    </p>
+
+    <a href='editHotel.aspx?id=<%# Eval("id") %>'
+    class="text-indigo-400 hover:text-indigo-300">
+    Edit Hotel
+    </a>
+
+    </div>
+
+    </ItemTemplate>
+
+    <FooterTemplate>
+    </div>
+    </FooterTemplate>
+
+    </asp:Repeater>
+
+
+    <h2 class="text-2xl font-semibold mt-12 mb-6">Users</h2>
+
+    <asp:Repeater ID="RP_Users" runat="server">
+
+    <ItemTemplate>
+
+    <div class="flex justify-between bg-white/10 p-4 rounded-lg mb-2">
+
+    <span><%# Eval("name") %></span>
+
+    <a href='banUser.aspx?id=<%# Eval("id") %>'
+    class="text-red-400 hover:text-red-300">
+    Ban
+    </a>
+
+    </div>
+
+    </ItemTemplate>
+
+    </asp:Repeater>
+
+    </asp:Panel>
 </asp:Content>

@@ -160,11 +160,12 @@ namespace HotelBooking.Classes
 
         public void updatePassword(string password)
         {
-            string sql = "UPDATE Users SET password = HASHBYTES('SHA2_512', CONCAT(@password, salt))";
+            string sql = "UPDATE Users SET password = HASHBYTES('SHA2_512', CONCAT(@password, salt)) WHERE id = @id";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
                 new SqlParameter() {ParameterName = "@password", SqlDbType = System.Data.SqlDbType.VarChar, Value = password},
+                new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
             };
 
             database.executeSql(sql, parameters);
@@ -182,6 +183,13 @@ namespace HotelBooking.Classes
             DataTable data = database.returnSql(sql, parameters);
 
             return data;
+        }
+
+        public DataTable GetAll()
+        {
+            string sql = "SELECT * FROM Users";
+
+            return database.returnSql(sql);
         }
     }
 }
