@@ -72,6 +72,7 @@
       <DependentUpon>HotelBooking.mdf</DependentUpon>
     </Content>
     <Content Include="banned.aspx" />
+    <Content Include="bookings.aspx" />
     <Content Include="dashboard.aspx" />
     <Content Include="dashboard\edit-profile.aspx" />
     <Content Include="hotel.aspx" />
@@ -93,6 +94,13 @@
     </Compile>
     <Compile Include="banned.aspx.designer.cs">
       <DependentUpon>banned.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="bookings.aspx.cs">
+      <DependentUpon>bookings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="bookings.aspx.designer.cs">
+      <DependentUpon>bookings.aspx</DependentUpon>
     </Compile>
     <Compile Include="Classes\Database.cs" />
     <Compile Include="Classes\Hotels.cs" />

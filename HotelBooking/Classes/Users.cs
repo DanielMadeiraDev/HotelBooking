@@ -120,6 +120,11 @@ namespace HotelBooking.Classes
 
             DataTable data = database.returnSql(sql, parameters);
 
+            if (data == null || data.Rows.Count == 0 )
+            {
+                return -1;
+            }
+
             return int.Parse(data.Rows[0][0].ToString());
         }
 
