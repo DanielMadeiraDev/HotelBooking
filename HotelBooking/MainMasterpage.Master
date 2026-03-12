@@ -9,7 +9,7 @@
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-zinc-800 to-slate-900 text-white">
+<body class="min-h-screen bg-[url('/Images/Backgrounds/Wallpaper.png')] text-white">
     
     <form id="form1" runat="server">
 
@@ -33,13 +33,26 @@
 
                     <% if (Session["id"] != null) { %>
 
-                        <asp:HyperLink ID="HL_Dashboard" runat="server" NavigateUrl="dashboard.aspx" CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105"><%: Session["name"] %></asp:HyperLink>
+                        <asp:HyperLink ID="HL_Dashboard" runat="server"
+                            NavigateUrl="dashboard.aspx"
+                            CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105">
+                            <%: Session["name"] %>
+                        </asp:HyperLink>
+
+                        <asp:HyperLink ID="HL_Logout" runat="server"
+                            Text="Logout"
+                            NavigateUrl="logout.aspx"
+                            CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-red-500 hover:bg-red-500/30 transition-all duration-300 hover:scale-105"/>
 
                     <% } else { %>
 
-                        <asp:HyperLink ID="HL_Login" runat="server" NavigateUrl="login.aspx" CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105">Login</asp:HyperLink>
+    <asp:HyperLink ID="HL_Login" runat="server"
+        NavigateUrl="login.aspx"
+        CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105">
+        Login
+    </asp:HyperLink>
 
-                    <% } %>
+<% } %>
                 </div>
             </div>
         </nav>
@@ -48,7 +61,7 @@
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
         </main>
 
-        <footer class="mt-16 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
+        <footer class="mb-0 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
             <div class="max-w-7xl mx-auto px-6 text-center text-neutral-300 text-sm">
                 © <%: DateTime.Now.Year %> HotelBooking. All rights reserved.
             </div>

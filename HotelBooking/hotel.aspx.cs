@@ -21,15 +21,27 @@ namespace HotelBooking
                 LoadRatings(GetHotelId());
             }
 
-            Ratings rating = new Ratings();
-
-            if (Session["id"] != null)
+            if (Session["id"] == null)
+            {
+                ReviewForm.Visible = false;
+            }
+            else
             {
                 int userId = Convert.ToInt32(Session["id"]);
-                
+
+                Classes.Ratings rating = new Classes.Ratings();
+
                 if (rating.UserAlreadyLeftRating(userId, GetHotelId()))
                 {
                     ReviewForm.Visible = false;
+                }
+
+                Classes.Users user = new Classes.Users();
+
+                if (user.userType(userId) == 0)
+                {
+                    Response.Redirect("banned.aspx");
+                    return;
                 }
             }
         }
@@ -94,6 +106,23 @@ namespace HotelBooking
             Response.Redirect(Request.RawUrl);
 
             //TODO: Modify the overall rating of the hotel after a new rating is added
+        }
+
+        protected void BT_Book_Click(object sender, EventArgs e)
+        {
+            if (Session["id"] == null)
+            {
+                Response.Redirect("login.aspx");
+                return;
+            }
+
+            DateTime checkIn = Convert.ToDateTime(TB_CheckIn.Text);
+            DateTime checkOut = Convert.ToDateTime(TB_CheckOut.Text);
+
+            if (checkOut <= checkIn)
+            {
+                //TODO
+            }
         }
     }
 }

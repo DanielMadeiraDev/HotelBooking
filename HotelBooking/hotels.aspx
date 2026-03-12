@@ -31,7 +31,7 @@
             <%# new string('★', Convert.ToInt32(Eval("stars"))) %>
             </p>
 
-            <p class="text-sm text-neutral-400 mb-4">
+            <p class="text-sm mb-4">
                 <%# Convert.ToDecimal(Eval("price")).ToString("F2") %>€ / night
             </p>
 

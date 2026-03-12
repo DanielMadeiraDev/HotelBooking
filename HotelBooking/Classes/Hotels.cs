@@ -62,5 +62,17 @@ namespace HotelBooking.Classes
 
             return database.returnSql(sql);
         }
+
+        public DataTable GetByManager(int managerId)
+        {
+            string sql = "SELECT * FROM Hotels WHERE managerId = @managerId";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@managerId", SqlDbType = System.Data.SqlDbType.Int, Value = managerId}
+            };
+
+            return database.returnSql(sql, parameters);
+        }
     }
 }
