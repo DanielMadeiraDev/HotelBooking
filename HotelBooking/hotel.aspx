@@ -59,6 +59,8 @@
                         CssClass="mt-6 px-6 py-3 rounded-lg bg-white/20 border border-transparent hover:border-white transition-all duration-300 hover:scale-105 cursor-pointer"
                     />
 
+                    <asp:Label ID="LB_BookingMessage" runat="server"></asp:Label>
+
                     <asp:Panel ID="ReviewForm" runat="server">
 
                         <h2 class="text-2xl font-bold mt-10 mb-4">Leave a Review</h2>
