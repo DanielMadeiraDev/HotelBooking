@@ -44,7 +44,7 @@
 
                 <!-- Error Message -->
                 <asp:Panel ID="PN_Error" runat="server" Visible="false"
-                    CssClass="bg-red-500/50 text-white px-4 py-3 rounded-lg text-sm">
+                    CssClass="bg-red-500/20 border border-red-500 px-4 py-3 rounded-lg text-sm text-white">
                     <asp:Label ID="LB_Error" runat="server" />
                 </asp:Panel>
 
