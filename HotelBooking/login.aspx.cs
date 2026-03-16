@@ -48,10 +48,10 @@ namespace HotelBooking
                     Response.Redirect("index.aspx");
                     break;
                 case 2:
-                    Response.Redirect("manange.aspx");
+                    Response.Redirect("dashboard.aspx");
                     break;
                 case 3:
-                    Response.Redirect("admin.aspx");
+                    Response.Redirect("dashboard.aspx");
                     break;
             }
         }

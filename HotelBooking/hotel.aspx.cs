@@ -44,6 +44,8 @@ namespace HotelBooking
                     return;
                 }
             }
+
+            LB_BookingMessage.Visible = false;
         }
 
         private int GetHotelId()
@@ -121,8 +123,34 @@ namespace HotelBooking
 
             if (checkOut <= checkIn)
             {
-                //TODO
+                LB_BookingMessage.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500";
+                LB_BookingMessage.Text = "Check-out date must be after Check-in";
+                LB_BookingMessage.Visible = true;
+
+                return;
             }
+
+            int nights = (checkOut - checkIn).Days;
+
+            Classes.Hotels hotel = new Classes.Hotels();
+            hotel.GetHotel(GetHotelId());
+
+            decimal totalPrice = nights * hotel.price;
+
+            Classes.Bookings booking = new Classes.Bookings();
+
+            booking.userId = Convert.ToInt32(Session["id"]);
+            booking.hotelId = GetHotelId();
+            booking.checkIn = checkIn;
+            booking.checkOut = checkOut;
+            booking.numberOfGuests = Convert.ToInt32(TB_Guests.Text);
+            booking.price = totalPrice;
+
+            booking.Create();
+
+            LB_BookingMessage.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-white/20 border border-white";
+            LB_BookingMessage.Text = "Successfully booked the hotel";
+            LB_BookingMessage.Visible = true;
         }
     }
 }
