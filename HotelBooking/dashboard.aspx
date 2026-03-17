@@ -50,7 +50,7 @@
     <%# Eval("country") %>
     </p>
 
-    <a href='editHotel.aspx?id=<%# Eval("id") %>'
+    <a href='/dashboard/edit-hotel.aspx?id=<%# Eval("id") %>'
     class="px-4 py-2 bg-white/20 rounded-lg hover:border-white border border-transparent">
     Edit Hotel
     </a>

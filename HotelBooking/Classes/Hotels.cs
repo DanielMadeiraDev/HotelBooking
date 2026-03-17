@@ -56,6 +56,23 @@ namespace HotelBooking.Classes
             return true;
         }
 
+        public void Update()
+        {
+            string sql = @"UPDATE Hotels SET name = @name, country = @country, stars = @stars, price = @price, imagePath = @imagePath WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@name", SqlDbType = System.Data.SqlDbType.VarChar, Value = name},
+                new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = country},
+                new SqlParameter() {ParameterName = "@stars", SqlDbType = System.Data.SqlDbType.Int, Value = stars},
+                new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Money, Value = price},
+                new SqlParameter() {ParameterName = "@imagePath", SqlDbType = System.Data.SqlDbType.VarChar, Value = imagePath},
+                new SqlParameter() {ParameterName = "id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
         public DataTable GetAll()
         {
             string sql = "SELECT * FROM Hotels WHERE active = 1";
