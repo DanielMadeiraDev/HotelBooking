@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="edit-profile.aspx.cs" Inherits="HotelBooking.dashboard.edit_profile" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <title>Edit Profile</title>
+    <title>Edit Profile - HotelBooking</title>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="max-w-xl mx-auto bg-white/10 backdrop-blur-md border border-white/10 rounded-xl p-8">
