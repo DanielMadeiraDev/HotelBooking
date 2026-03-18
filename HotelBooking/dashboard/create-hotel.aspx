@@ -1,0 +1,43 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="create-hotel.aspx.cs" Inherits="HotelBooking.dashboard.create_hotel" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    Create Hotel - HotelBooking
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="max-w-xl mx-auto bg-white/10 backdrop-blur-md border border-white/10 rounded-xl p-8">
+
+    <h1 class="text-2xl font-bold mb-6">Create Hotel</h1>
+
+    <asp:Label ID="LB_Message" runat="server" CssClass="block mb-4 text-green-400"></asp:Label>
+
+    <div class="mb-4">
+    <label>Name</label>
+    <asp:TextBox ID="TB_Name" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    </div>
+
+    <div class="mb-4">
+    <label>Country</label>
+    <asp:TextBox ID="TB_Country" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    </div>
+
+    <div class="mb-4">
+    <label>Stars (1-5)</label>
+    <asp:TextBox ID="TB_Stars" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    </div>
+
+    <div class="mb-4">
+    <label>Price per night (€)</label>
+    <asp:TextBox ID="TB_Price" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    </div>
+
+    <div class="mb-6">
+    <label>Image (PNG)</label>
+    <asp:FileUpload ID="FU_Image" runat="server"
+    CssClass="w-full p-2 rounded bg-white/10 border border-white/20"/>
+    </div>
+
+    <asp:Button ID="BT_Create" runat="server" Text="Create Hotel"
+    OnClick="BT_Create_Click"
+    CssClass="w-full bg-indigo-600 hover:bg-indigo-700 p-3 rounded-lg cursor-pointer"/>
+
+    </div>
+</asp:Content>
