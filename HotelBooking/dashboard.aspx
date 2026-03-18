@@ -30,7 +30,23 @@
     <!-- MANAGER DASHBOARD -->
     <asp:Panel ID="PN_Manager" runat="server" Visible="false">
 
-    <h2 class="text-2xl font-semibold mb-6">Your Hotels</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+
+        <a href="dashboard/edit-profile.aspx"
+        class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+        <h2 class="text-xl font-semibold mb-2">Edit Profile</h2>
+        <p class="text-neutral-300">Update your account information</p>
+        </a>
+
+        <a href="bookings.aspx"
+        class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+        <h2 class="text-xl font-semibold mb-2">View Bookings</h2>
+        <p class="text-neutral-300">See your hotel reservations</p>
+        </a>
+
+    </div>
+
+    <h2 class="text-2xl font-semibold mb-6 mt-6">Your Hotels</h2>
 
     <asp:Repeater ID="RP_ManagerHotels" runat="server">
 
@@ -75,7 +91,7 @@
 
     <h2 class="text-2xl font-semibold">All Hotels</h2>
 
-    <a href="createHotel.aspx"
+    <a href="/dashboard/create-hotel.aspx"
     class="px-4 py-2 bg-white/20 rounded-lg border border-transparent hover:border-white">
     Create Hotel
     </a>
@@ -100,8 +116,8 @@
     <%# Eval("country") %>
     </p>
 
-    <a href='editHotel.aspx?id=<%# Eval("id") %>'
-    class="text-indigo-400 hover:text-indigo-300">
+    <a href='/dashboard/edit-hotel.aspx?id=<%# Eval("id") %>'
+    class="px-4 py-2 bg-white/20 rounded-lg hover:border-white border border-transparent">
     Edit Hotel
     </a>
 
@@ -124,7 +140,7 @@
 
     <div class="flex justify-between bg-white/10 p-4 rounded-lg mb-2">
 
-    <span><%# Eval("name") %></span>
+    <span><%# Eval("name") %><span class="text-neutral-300"> (<%# Eval("email") %>)</span></span>
 
     <a href='banUser.aspx?id=<%# Eval("id") %>'
     class="text-red-400 hover:text-red-300">

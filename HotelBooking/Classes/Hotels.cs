@@ -56,6 +56,25 @@ namespace HotelBooking.Classes
             return true;
         }
 
+        // to add the image you need to use the update method becase of the id
+        public void Create()
+        {
+            string sql = @"INSERT INTO Hotels (managerId, name, country, stars, price, imagePath) VALUES (@managerId, @name, @country, @stars, @price, '')";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@managerId", SqlDbType = System.Data.SqlDbType.Int, Value = managerId},
+                new SqlParameter() {ParameterName = "@name", SqlDbType = System.Data.SqlDbType.VarChar, Value = name},
+                new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = country},
+                new SqlParameter() {ParameterName = "@stars", SqlDbType = System.Data.SqlDbType.Int, Value = stars},
+                new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Money, Value = price}
+            };
+
+            database.executeSql(sql, parameters);
+
+            return;
+        }
+
         public void Update()
         {
             string sql = @"UPDATE Hotels SET name = @name, country = @country, stars = @stars, price = @price, imagePath = @imagePath WHERE id = @id";

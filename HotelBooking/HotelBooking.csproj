@@ -74,6 +74,7 @@
     <Content Include="banned.aspx" />
     <Content Include="bookings.aspx" />
     <Content Include="dashboard.aspx" />
+    <Content Include="dashboard\create-hotel.aspx" />
     <Content Include="dashboard\edit-hotel.aspx" />
     <Content Include="dashboard\edit-profile.aspx" />
     <Content Include="hotel.aspx" />
@@ -114,6 +115,13 @@
     </Compile>
     <Compile Include="dashboard.aspx.designer.cs">
       <DependentUpon>dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="dashboard\create-hotel.aspx.cs">
+      <DependentUpon>create-hotel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="dashboard\create-hotel.aspx.designer.cs">
+      <DependentUpon>create-hotel.aspx</DependentUpon>
     </Compile>
     <Compile Include="dashboard\edit-hotel.aspx.cs">
       <DependentUpon>edit-hotel.aspx</DependentUpon>
