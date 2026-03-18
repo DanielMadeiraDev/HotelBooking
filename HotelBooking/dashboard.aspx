@@ -30,7 +30,23 @@
     <!-- MANAGER DASHBOARD -->
     <asp:Panel ID="PN_Manager" runat="server" Visible="false">
 
-    <h2 class="text-2xl font-semibold mb-6">Your Hotels</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+
+        <a href="dashboard/edit-profile.aspx"
+        class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+        <h2 class="text-xl font-semibold mb-2">Edit Profile</h2>
+        <p class="text-neutral-300">Update your account information</p>
+        </a>
+
+        <a href="bookings.aspx"
+        class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+        <h2 class="text-xl font-semibold mb-2">View Bookings</h2>
+        <p class="text-neutral-300">See your hotel reservations</p>
+        </a>
+
+    </div>
+
+    <h2 class="text-2xl font-semibold mb-6 mt-6">Your Hotels</h2>
 
     <asp:Repeater ID="RP_ManagerHotels" runat="server">
 
