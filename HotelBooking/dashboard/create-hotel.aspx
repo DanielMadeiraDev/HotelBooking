@@ -1,6 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="create-hotel.aspx.cs" Inherits="HotelBooking.dashboard.create_hotel" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    Create Hotel - HotelBooking
+    <title>Create Hotel - HotelBooking</title>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="max-w-xl mx-auto bg-white/10 backdrop-blur-md border border-white/10 rounded-xl p-8">
@@ -37,7 +37,7 @@
 
     <asp:Button ID="BT_Create" runat="server" Text="Create Hotel"
     OnClick="BT_Create_Click"
-    CssClass="w-full bg-indigo-600 hover:bg-indigo-700 p-3 rounded-lg cursor-pointer"/>
+    CssClass="w-full bg-white/30 p-6 mt-6 rounded-xl border border-white/10 hover:scale-105 cursor-pointer transition"/>
 
     </div>
 </asp:Content>

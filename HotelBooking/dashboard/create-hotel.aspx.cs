@@ -13,7 +13,7 @@ namespace HotelBooking.dashboard
         {
             if (Session["id"] == null)
             {
-                Response.Redirect("login.asxp");
+                Response.Redirect("/login.aspx");
                 return;
             }
 
@@ -34,22 +34,19 @@ namespace HotelBooking.dashboard
             hotel.name = TB_Name.Text;
             hotel.country = TB_Country.Text;
             hotel.stars = Convert.ToInt32(TB_Stars.Text);
-            hotel.price = Convert.ToInt32(TB_Price.Text);
+            hotel.price = Convert.ToDecimal(TB_Price.Text);
 
-            hotel.Create();
-
-            
+            int hotelId = hotel.Create();
 
             if (FU_Image.HasFile)
             {
                 string folder = Server.MapPath("~/Images/hotels/");
-                string path = folder + hotel.id + ".png";
+                string path = folder + hotelId + ".png";
 
                 FU_Image.SaveAs(path);
-            }
 
-            hotel.imagePath = "/Images/hotels/" + hotel.id + ".png";
-            hotel.Update();
+                hotel.UpdateImage(hotelId, "/Images/Hotels/" + hotelId + ".png");
+            }
 
             Response.Redirect("/dashboard.aspx");
         }
