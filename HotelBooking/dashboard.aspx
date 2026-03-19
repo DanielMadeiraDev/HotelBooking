@@ -140,7 +140,7 @@
 
     <div class="flex justify-between bg-white/10 p-4 rounded-lg mb-2">
 
-    <span><%# Eval("name") %><span class="text-neutral-300"> (<%# Eval("email") %>)</span></span>
+    <span><%# Eval("id") %> - <%# Eval("name") %><span class="text-neutral-300"> (<%# Eval("email") %>)</span></span>
 
     <a href='banUser.aspx?id=<%# Eval("id") %>'
     class="text-red-400 hover:text-red-300">

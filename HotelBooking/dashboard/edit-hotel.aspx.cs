@@ -57,6 +57,7 @@ namespace HotelBooking.dashboard
             }
 
             TB_Name.Text = hotel.name;
+            TB_ManagerId.Text = hotel.managerId.ToString();
             TB_Country.Text = hotel.country;
             TB_Stars.Text = hotel.stars.ToString();
             TB_Price.Text = hotel.price.ToString();
@@ -70,6 +71,7 @@ namespace HotelBooking.dashboard
 
             hotel.id = hotelId;
             hotel.name = TB_Name.Text;
+            hotel.managerId = Convert.ToInt32(TB_ManagerId.Text);
             hotel.country = TB_Country.Text;
             hotel.stars = Convert.ToInt32(TB_Stars.Text);
             hotel.price = Convert.ToDecimal(TB_Price.Text);
