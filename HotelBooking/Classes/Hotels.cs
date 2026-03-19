@@ -57,9 +57,9 @@ namespace HotelBooking.Classes
         }
 
         // to add the image you need to use the update method becase of the id
-        public void Create()
+        public int Create()
         {
-            string sql = @"INSERT INTO Hotels (managerId, name, country, stars, price, imagePath) VALUES (@managerId, @name, @country, @stars, @price, '')";
+            string sql = @"INSERT INTO Hotels (managerId, name, country, stars, price, imagePath) OUTPUT INSERTED.id VALUES (@managerId, @name, @country, @stars, @price, '')";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
@@ -70,9 +70,7 @@ namespace HotelBooking.Classes
                 new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Money, Value = price}
             };
 
-            database.executeSql(sql, parameters);
-
-            return;
+            return database.executeAndReturnSql(sql, parameters);
         }
 
         public void Update()
@@ -86,6 +84,19 @@ namespace HotelBooking.Classes
                 new SqlParameter() {ParameterName = "@stars", SqlDbType = System.Data.SqlDbType.Int, Value = stars},
                 new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Money, Value = price},
                 new SqlParameter() {ParameterName = "@imagePath", SqlDbType = System.Data.SqlDbType.VarChar, Value = imagePath},
+                new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
+        public void UpdateImage(int id, string imagePath)
+        {
+            string sql = "UPDATE Hotels SET ImagePath = @ImagePath WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@ImagePath", SqlDbType = System.Data.SqlDbType.VarChar, Value = imagePath},
                 new SqlParameter() {ParameterName = "id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
             };
 

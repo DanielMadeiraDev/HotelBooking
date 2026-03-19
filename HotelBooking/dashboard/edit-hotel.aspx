@@ -13,6 +13,11 @@
     </div>
 
     <div class="mb-4">
+    <label class="text-sm">Manager Id</label>
+    <asp:TextBox ID="TB_ManagerId" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    </div>
+
+    <div class="mb-4">
     <label class="text-sm">Country</label>
     <asp:TextBox ID="TB_Country" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
     </div>

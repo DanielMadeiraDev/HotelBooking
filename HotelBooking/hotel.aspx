@@ -1,6 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainMasterpage.Master" AutoEventWireup="true" CodeBehind="hotel.aspx.cs" Inherits="HotelBooking.hotel" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <title>TODO</title>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <div class="max-w-5xl mx-auto">

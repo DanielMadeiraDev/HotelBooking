@@ -79,6 +79,8 @@ namespace HotelBooking
             
             IMG_Hotel.ImageUrl = hotel.imagePath;
 
+            Page.Title = hotel.name + " - HotelBooking";
+
         }
         
         private void LoadRatings(int hotelId)
