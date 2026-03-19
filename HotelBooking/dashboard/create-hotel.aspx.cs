@@ -30,7 +30,7 @@ namespace HotelBooking.dashboard
         {
             Classes.Hotels hotel = new Classes.Hotels();
 
-            hotel.managerId = Convert.ToInt32(Session["id"]);
+            hotel.managerId = Convert.ToInt32(TB_ManagerId.Text);
             hotel.name = TB_Name.Text;
             hotel.country = TB_Country.Text;
             hotel.stars = Convert.ToInt32(TB_Stars.Text);
