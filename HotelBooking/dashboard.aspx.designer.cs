@@ -60,6 +60,15 @@ namespace HotelBooking
         protected global::System.Web.UI.WebControls.Repeater RP_AllHotels;
 
         /// <summary>
+        /// TB_SearchUser control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_SearchUser;
+
+        /// <summary>
         /// RP_Users control.
         /// </summary>
         /// <remarks>
@@ -67,5 +76,32 @@ namespace HotelBooking
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater RP_Users;
+
+        /// <summary>
+        /// BT_Prev control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button BT_Prev;
+
+        /// <summary>
+        /// LB_Page control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label LB_Page;
+
+        /// <summary>
+        /// BT_Next control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button BT_Next;
     }
 }
