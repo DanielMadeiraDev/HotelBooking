@@ -45,6 +45,16 @@ namespace HotelBooking
                     LoadUsers();
                     break;
             }
+
+            if (!IsPostBack)
+            {
+                ViewState["page"] = 1;
+                LoadUsers();
+            } 
+            else
+            {
+                LoadUsers(TB_SearchUser.Text.Trim());
+            }
         }
 
         private void LoadManagerHotels()
@@ -63,12 +73,41 @@ namespace HotelBooking
             RP_AllHotels.DataBind();
         }
 
-        private void LoadUsers()
+        private void LoadUsers(string search = "")
         {
+            int page = ViewState["page"] != null ? (int)ViewState["page"] : 1;
+            int pageSize = 10;
+
             Classes.Users user = new Classes.Users();
 
-            RP_Users.DataSource = user.GetAll();
+            var data = user.GetUsers(search, page, pageSize);
+
+            RP_Users.DataSource = data;
             RP_Users.DataBind();
+
+            LB_Page.Text = "Page " + page;
+
+            BT_Prev.Enabled = page > 1;
+
+            BT_Next.Enabled = data.Rows.Count == pageSize;
+        }
+
+        protected void BT_Prev_Click(object sender, EventArgs e)
+        {
+            int page = (int)ViewState["page"];
+
+            if (page > 1)
+            {
+                ViewState["page"] = page - 1;
+            }
+
+            LoadUsers(TB_SearchUser.Text.Trim());
+        }
+
+        protected void BT_Next_Click(object sender, EventArgs e)
+        {
+            ViewState["page"] = (int)ViewState["page"] + 1;
+            LoadUsers(TB_SearchUser.Text.Trim());
         }
     }
 }

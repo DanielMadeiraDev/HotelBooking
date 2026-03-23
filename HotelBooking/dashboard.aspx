@@ -134,6 +134,15 @@
 
     <h2 class="text-2xl font-semibold mt-12 mb-6">Users</h2>
 
+    <div class="flex gap-3 mb-4">
+
+        <asp:TextBox ID="TB_SearchUser" runat="server"
+            onkeyup="searchUsers()"
+            placeholder="Search users..."
+            CssClass="px-4 py-2 placeholder-zinc-300 rounded-lg bg-white/10 border border-white/20 w-full" />
+
+    </div>
+
     <asp:Repeater ID="RP_Users" runat="server">
 
     <ItemTemplate>
@@ -152,6 +161,21 @@
     </ItemTemplate>
 
     </asp:Repeater>
+
+    <div class="flex justify-center gap-4 mt-6">
+
+        <asp:Button ID="BT_Prev" runat="server" Text="<"
+            OnClick="BT_Prev_Click"
+            CssClass="px-4 py-2 bg-white/20 rounded-lg hover:border-white border border-transparent hover:cursor-pointer" />
+
+        <asp:Label ID="LB_Page" runat="server"
+            CssClass="px-4 py-2" />
+
+        <asp:Button ID="BT_Next" runat="server" Text=">"
+            OnClick="BT_Next_Click"
+            CssClass="px-4 py-2 bg-white/20 rounded-lg hover:border-white border border-transparent hover:cursor-pointer" />
+
+    </div>
 
     </asp:Panel>
 </asp:Content>

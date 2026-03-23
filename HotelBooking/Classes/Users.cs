@@ -196,5 +196,19 @@ namespace HotelBooking.Classes
 
             return database.returnSql(sql);
         }
+
+        public DataTable GetUsers(string search, int page, int pageSize)
+        {
+            string sql = @"SELECT id, name, email FROM Users WHERE name LIKE @search ORDER BY id OFFSET @offset ROWS FETCH NEXT @pageSize ROWS ONLY";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter("@search", "%" + search + "%"),
+                new SqlParameter("@offset", (page - 1) * pageSize),
+                new SqlParameter("@pageSize", pageSize)
+            };
+
+            return database.returnSql(sql, parameters);
+        }
     }
 }
