@@ -87,13 +87,29 @@
     <!-- ADMIN DASHBOARD -->
     <asp:Panel ID="PN_Admin" runat="server" Visible="false">
 
-    <div class="flex justify-between mb-6">
+    <div class="grid md:grid-cols-2 gap-6">
 
-    <h2 class="text-2xl font-semibold">All Hotels</h2>
+        <a href="dashboard/edit-profile.aspx"
+        class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+        <h2 class="text-xl font-semibold mb-2">Edit Profile</h2>
+        <p class="text-neutral-300">Update your account information</p>
+        </a>
+
+        <a href="bookings.aspx"
+        class="bg-white/10 p-6 rounded-xl border border-white/10 hover:scale-105 transition">
+        <h2 class="text-xl font-semibold mb-2">View Bookings</h2>
+        <p class="text-neutral-300">See your hotel reservations</p>
+        </a>
+
+    </div>
+
+    <div class="mb-6">
+
+    <h2 class="mt-6 mb-6 text-2xl font-semibold">All Hotels</h2>
 
     <a href="/dashboard/create-hotel.aspx"
-    class="px-4 py-2 bg-white/20 rounded-lg border border-transparent hover:border-white">
-    Create Hotel
+        class="px-4 py-2 bg-white/20 rounded-lg border border-transparent hover:border-white">
+        Create Hotel
     </a>
 
     </div>
@@ -137,7 +153,8 @@
     <div class="flex gap-3 mb-4">
 
         <asp:TextBox ID="TB_SearchUser" runat="server"
-            onkeyup="searchUsers()"
+            AutoPostBack="true"
+            OnTextChanged="TB_SearchUser_TextChanged"
             placeholder="Search users..."
             CssClass="px-4 py-2 placeholder-zinc-300 rounded-lg bg-white/10 border border-white/20 w-full" />
 
@@ -147,14 +164,22 @@
 
     <ItemTemplate>
 
-    <div class="flex justify-between bg-white/10 p-4 rounded-lg mb-2">
+    <div class='<%# Convert.ToInt32(Eval("type")) == 0 
+        ? "flex justify-between items-center bg-red-500/20 border border-red-400/40 p-4 rounded-lg mb-2" 
+        : "flex justify-between items-center bg-white/10 p-4 rounded-lg mb-2" %>'>
 
-    <span><%# Eval("id") %> - <%# Eval("name") %><span class="text-neutral-300"> (<%# Eval("email") %>)</span></span>
+        <span>
+            <%# Eval("id") %> - <%# Eval("name") %>
+            <span class="text-neutral-300">(<%# Eval("email") %>)</span>
+        </span>
 
-    <a href='banUser.aspx?id=<%# Eval("id") %>'
-    class="text-red-400 hover:text-red-300">
-    Ban
-    </a>
+        <asp:HiddenField ID="HF_UserId" runat="server" Value='<%# Eval("id") %>' />
+
+        <asp:LinkButton ID="BT_BanUser" runat="server"
+            OnClick="BT_BanUser_Click"
+            CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-red-500 hover:bg-red-500/30">
+            <%# Convert.ToInt32(Eval("type")) == 0 ? "Unban" : "Ban" %>
+        </asp:LinkButton>
 
     </div>
 

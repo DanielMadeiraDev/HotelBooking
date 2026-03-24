@@ -109,5 +109,24 @@ namespace HotelBooking
             ViewState["page"] = (int)ViewState["page"] + 1;
             LoadUsers(TB_SearchUser.Text.Trim());
         }
+
+        protected void TB_SearchUser_TextChanged(object sender, EventArgs e)
+        {
+            LoadUsers(TB_SearchUser.Text.Trim());
+        }
+
+        protected void BT_BanUser_Click(object sender, EventArgs e)
+        {
+            LinkButton button = (LinkButton)sender;
+            RepeaterItem item = (RepeaterItem)button.NamingContainer;
+            HiddenField hf = (HiddenField)item.FindControl("HF_UserId");
+
+            int userId = Convert.ToInt32(hf.Value);
+
+            Classes.Users user = new Classes.Users();
+            user.activateOrDeactivateUser(userId);
+
+            LoadUsers();
+        }
     }
 }

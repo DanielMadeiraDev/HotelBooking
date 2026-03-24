@@ -199,7 +199,7 @@ namespace HotelBooking.Classes
 
         public DataTable GetUsers(string search, int page, int pageSize)
         {
-            string sql = @"SELECT id, name, email FROM Users WHERE name LIKE @search ORDER BY id OFFSET @offset ROWS FETCH NEXT @pageSize ROWS ONLY";
+            string sql = @"SELECT id, name, email, type FROM Users WHERE name LIKE @search ORDER BY id OFFSET @offset ROWS FETCH NEXT @pageSize ROWS ONLY";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
