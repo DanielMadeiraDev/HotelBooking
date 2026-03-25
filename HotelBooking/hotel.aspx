@@ -87,7 +87,7 @@
                         <asp:Button ID="BT_SubmitRating" runat="server"
                             Text="Submit Review"
                             OnClick="BT_SubmitRating_Click"
-                            CssClass="px-4 py-2 bg-indigo-600 rounded hover:bg-indigo-700 transition" />
+                            CssClass="px-8 py-4 bg-white/20 rounded-lg hover:border-white border border-transparent hover:scale-105 transition cursor-pointer" />
 
                     </asp:Panel>
 

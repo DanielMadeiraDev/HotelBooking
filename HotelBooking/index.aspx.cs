@@ -33,7 +33,11 @@ namespace HotelBooking
 
         protected void BT_Search_Click(object sender, EventArgs e)
         {
+            string country = TB_Country.Text;
+            string checkIn = TB_CheckIn.Text;
+            string checkOut = TB_CheckOut.Text;
 
+            Response.Redirect($"search.aspx?country={country}&checkin={checkIn}&checkout={checkOut}");
         }
 
         protected void BT_View_Command(object sender, CommandEventArgs e)

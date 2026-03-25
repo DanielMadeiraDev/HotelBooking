@@ -35,6 +35,37 @@ namespace HotelBooking.Classes
             };
 
             database.executeSql(sql, parameters);
+
+            UpdateHotelRating(hotelId);
+        }
+
+        public void UpdateHotelRating(int hotelId)
+        {
+            string sql = "SELECT AVG(CAST(rating AS DECIMAL(10, 2))) AS avgRating FROM Ratings WHERE hotelId = @hotelId";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@hotelId", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId }
+            };
+
+            DataTable data = database.returnSql(sql, parameters);
+
+            decimal avgRating = 0;
+
+            if (data.Rows.Count > 0 && data.Rows[0]["avgRating"] != DBNull.Value)
+            {
+                avgRating = Convert.ToDecimal(data.Rows[0]["avgRating"]);
+            }
+
+            string updateSql = "UPDATE Hotels SET rating = @rating WHERE id = @hotelId";
+
+            List<SqlParameter> updateParameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "rating", SqlDbType = System.Data.SqlDbType.Decimal, Value = avgRating },
+                new SqlParameter() {ParameterName = "hotelId", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId }
+            };
+
+            database.executeSql(updateSql, updateParameters);
         }
 
         public DataTable GetRatingByHotel(int hotelId)

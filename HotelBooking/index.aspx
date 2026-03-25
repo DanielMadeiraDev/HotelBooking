@@ -17,7 +17,7 @@
 
                 <div class="flex flex-col text-left">
                     <label class="mb-2 text-sm text-neutral-300">Country</label>
-                    <asp:TextBox ID="TB_Country" runat="server"
+                    <asp:TextBox ID="TB_Country" runat="server" placeholder="Portugal"
                         CssClass="bg-white/20 border border-white/20 rounded-lg p-3 text-white 
                                   placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white" />
                 </div>
@@ -77,6 +77,10 @@
 
                         <p class="text-yellow-400 mb-4">
                             <%# new string('★', Convert.ToInt32(Eval("stars"))) %>
+                        </p>
+
+                        <p class="text-neutral-300 mb-2">
+                            Rating - <%# Eval("rating") %>
                         </p>
 
                         <asp:Button ID="BT_View" runat="server"
