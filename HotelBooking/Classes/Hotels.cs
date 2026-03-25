@@ -103,6 +103,18 @@ namespace HotelBooking.Classes
             database.executeSql(sql, parameters);
         }
 
+        public DataTable SearchByCountry(string country)
+        {
+            string sql = "SELECT * FROM Hotels WHERE active = 1 AND country LIKE @country";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = country}
+            };
+
+            return database.returnSql(sql, parameters);
+        }
+
         public DataTable GetAll()
         {
             string sql = "SELECT * FROM Hotels WHERE active = 1";
