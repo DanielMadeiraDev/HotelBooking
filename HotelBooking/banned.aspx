@@ -2,7 +2,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="flex items-center justify-center min-h-[60vh]">
+    <div class="flex items-center justify-center min-h-[74vh]">
         <div class="bg-white/10 backdrop-blur-md border-white/20 rounded-2xl shadow-xl p-10 text-center max-w-lg w-full animate-fade-in">
             <div class="text-red-400 text-6xl mb-6">
                 🛇

@@ -18,8 +18,16 @@
                     <asp:Label ID="LB_Country" runat="server" />
                 </p>
 
-                <p class="text-yellow-400 mb-6 text-xl">
+                <p class="text-yellow-400 mb-2 text-xl">
                     <asp:Label ID="LB_Stars" runat="server" CssClass="text-yellow-400 text-xl" />
+                </p>
+
+                <p class="text-neutral-300 mb-4">
+                    <asp:Label ID="LB_Rating" runat="server" />
+                </p>
+
+                <p class="text-white mb-4">
+                    <asp:Label ID="LB_Price" runat="server" />
                 </p>
 
                 <div class="mt-8">
@@ -33,19 +41,19 @@
                         <div class="flex flex-col">
                             <label class="text-sm text-neutral-300 mb-1">Check-In</label>
                             <asp:TextBox ID="TB_CheckIn" runat="server" TextMode="Date"
-                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3"/>
+                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-white"/>
                         </div>
 
                         <div class="flex flex-col">
                             <label class="text-sm text-neutral-300 mb-1">Check-Out</label>
                             <asp:TextBox ID="TB_CheckOut" runat="server" TextMode="Date"
-                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3"/>
+                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-white"/>
                         </div>
 
                         <div class="flex flex-col">
                             <label class="text-sm text-neutral-300 mb-1">Guests</label>
                             <asp:TextBox ID="TB_Guests" runat="server"
-                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3"/>
+                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
                         </div>
 
                     </div>
@@ -78,7 +86,7 @@
                         <asp:TextBox ID="TB_Review" runat="server"
                             TextMode="MultiLine"
                             Rows="4"
-                            CssClass="w-full bg-white/10 border border-white/20 rounded p-3 text-white"
+                            CssClass="w-full bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"
                             placeholder="Write your review...">
                         </asp:TextBox>
 

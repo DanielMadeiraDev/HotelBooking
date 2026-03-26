@@ -51,6 +51,24 @@ namespace HotelBooking
         protected global::System.Web.UI.WebControls.Label LB_Stars;
 
         /// <summary>
+        /// LB_Rating control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label LB_Rating;
+
+        /// <summary>
+        /// LB_Price control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label LB_Price;
+
+        /// <summary>
         /// TB_CheckIn control.
         /// </summary>
         /// <remarks>

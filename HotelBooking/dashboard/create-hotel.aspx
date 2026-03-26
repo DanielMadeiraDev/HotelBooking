@@ -11,33 +11,33 @@
 
     <div class="mb-4">
     <label>Name</label>
-    <asp:TextBox ID="TB_Name" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Name" runat="server" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label>Manager Id</label>
-    <asp:TextBox ID="TB_ManagerId" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_ManagerId" runat="server" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label>Country</label>
-    <asp:TextBox ID="TB_Country" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Country" runat="server" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label>Stars (1-5)</label>
-    <asp:TextBox ID="TB_Stars" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Stars" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label>Price per night (€)</label>
-    <asp:TextBox ID="TB_Price" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Price" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-6">
     <label>Image (PNG)</label>
     <asp:FileUpload ID="FU_Image" runat="server"
-    CssClass="w-full p-2 rounded bg-white/10 border border-white/20"/>
+    CssClass="w-full p-2 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <asp:Button ID="BT_Create" runat="server" Text="Create Hotel"

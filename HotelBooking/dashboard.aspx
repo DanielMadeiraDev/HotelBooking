@@ -175,11 +175,23 @@
 
         <asp:HiddenField ID="HF_UserId" runat="server" Value='<%# Eval("id") %>' />
 
-        <asp:LinkButton ID="BT_BanUser" runat="server"
-            OnClick="BT_BanUser_Click"
-            CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-red-500 hover:bg-red-500/30">
-            <%# Convert.ToInt32(Eval("type")) == 0 ? "Unban" : "Ban" %>
-        </asp:LinkButton>
+        <div>
+
+            <asp:LinkButton ID="BT_SwitchType" runat="server"
+                OnClick="BT_SwitchType_Click"
+                Visible='<%# Convert.ToInt32(Eval("type")) == 1 || Convert.ToInt32(Eval("type")) == 2 %>'
+                CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white hover:bg-white/30">
+                <%# Convert.ToInt32(Eval("type")) == 1 ? "Switch to Manager" : "Switch to User" %>
+            </asp:LinkButton>
+
+            <asp:LinkButton ID="BT_BanUser" runat="server"
+                OnClick="BT_BanUser_Click"
+                Visible='<%# Convert.ToInt32(Eval("type")) == 1 %>'
+                CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-red-500 hover:bg-red-500/30">
+                <%# Convert.ToInt32(Eval("type")) == 0 ? "Unban" : "Ban" %>
+            </asp:LinkButton>
+
+        </div>
 
     </div>
 

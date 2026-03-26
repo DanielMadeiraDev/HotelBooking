@@ -7,36 +7,35 @@
 
     <h1 class="text-2xl font-bold mb-6">Edit Profile</h1>
 
-    <asp:Label ID="LB_Error" runat="server" CssClass="text-red-400 mb-4 block" Visible="false"></asp:Label>
-
     <div class="mb-4">
     <label class="block mb-1 text-sm">Email</label>
 
     <asp:TextBox ID="TB_Email" runat="server"
-    CssClass="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"
-    Enabled="false"/>
+    CssClass="w-full p-3 rounded-lg bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label class="block mb-1 text-sm">Name</label>
 
     <asp:TextBox ID="TB_Name" runat="server"
-    CssClass="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"/>
+    CssClass="w-full p-3 rounded-lg bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-6">
-    <label class="block mb-1 text-sm">New Password</label>
+    <label class="block mb-1 text-sm">New Password (Leave blank to keep current)</label>
 
     <asp:TextBox ID="TB_Password" runat="server" TextMode="Password"
-    CssClass="w-full p-3 rounded-lg bg-white/10 border border-white/20 text-white"/>
+    CssClass="w-full p-3 rounded-lg bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
+
+    <asp:Label ID="LB_Error" runat="server" CssClass="text-red-400 mb-4 block" Visible="false"></asp:Label>
 
     <asp:Button
     ID="BT_Save"
     runat="server"
     Text="Save Changes"
     OnClick="BT_Save_Click"
-    CssClass="w-full bg-white/30 p-6 rounded-xl border border-white/10 hover:scale-105 cursor-pointer transition"
+    CssClass="w-full mt-4 bg-white/30 p-6 rounded-xl border border-white/10 hover:scale-105 cursor-pointer transition"
     />
 
     </div>

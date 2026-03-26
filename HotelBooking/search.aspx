@@ -31,19 +31,19 @@
                 <%# Eval("country") %>
             </p>
 
-            <p class="text-yellow-400 mb-4">
+            <p class="text-yellow-400 mb-2">
                 <%# new string('★', Convert.ToInt32(Eval("stars"))) %>
             </p>
 
-            <p class="text-neutral-300 mb-2">
+            <p class="text-neutral-300 mb-4">
                 Rating - <%# Eval("rating") %>
             </p>
 
             <p class="text-neutral-300 mb-2">
-                €<%# Eval("price") %>/night
+                €<%# Convert.ToDecimal(Eval("price")).ToString("F2") %>/night
             </p>
 
-            <p class="text-green-400 mb-2">
+            <p class="text-white mb-2">
                 Total: €<%# Convert.ToDecimal(Eval("totalPrice")).ToString("F2") %>
             </p>
 

@@ -15,15 +15,6 @@ namespace HotelBooking.dashboard
     {
 
         /// <summary>
-        /// LB_Error control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label LB_Error;
-
-        /// <summary>
         /// TB_Email control.
         /// </summary>
         /// <remarks>
@@ -49,6 +40,15 @@ namespace HotelBooking.dashboard
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox TB_Password;
+
+        /// <summary>
+        /// LB_Error control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label LB_Error;
 
         /// <summary>
         /// BT_Save control.

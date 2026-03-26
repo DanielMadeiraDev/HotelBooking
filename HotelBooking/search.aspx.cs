@@ -26,6 +26,7 @@ namespace HotelBooking
 
             if (string.IsNullOrEmpty(country) || string.IsNullOrEmpty(checkInQuery) || string.IsNullOrEmpty(checkOutQuery))
             {
+                LB_Info.Text = "Please fill all the fields.";
                 return;
             }
 
@@ -45,6 +46,12 @@ namespace HotelBooking
             Classes.Hotels hotel = new Classes.Hotels();
 
             DataTable data = hotel.SearchByCountry(country);
+
+            if (data.Rows.Count == 0)
+            {
+                LB_Info.Text = "No results found.";
+                return; 
+            }
 
             data.Columns.Add("totalPrice", typeof(decimal)); // adicionar uma culuna nova
 

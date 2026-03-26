@@ -58,6 +58,11 @@ namespace HotelBooking.dashboard
             {
                 Classes.Users user = new Classes.Users();
 
+                if (String.IsNullOrEmpty(TB_Email.Text) || String.IsNullOrEmpty(TB_Name.Text))
+                {
+                    throw new Exception("The Email and Name fields cannot be empty");
+                }
+
                 user.id = Convert.ToInt32(Session["id"]);
                 user.name = TB_Name.Text;
                 user.email = TB_Email.Text;
@@ -72,11 +77,13 @@ namespace HotelBooking.dashboard
                     user.updatePassword(TB_Password.Text);
                 }
 
+                LB_Error.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-white/20 border border-white";
                 LB_Error.Text = "Profile updated successfully";
                 LB_Error.Visible = true;
             }
             catch (Exception ex)
             {
+                LB_Error.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500";
                 LB_Error.Text = "Error updating profile: " + ex.Message;
                 LB_Error.Visible = true;
             }
