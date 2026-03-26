@@ -128,5 +128,19 @@ namespace HotelBooking
 
             LoadUsers();
         }
+
+        protected void BT_SwitchType_Click(object sender, EventArgs e)
+        {
+            LinkButton button = (LinkButton)sender;
+            RepeaterItem item = (RepeaterItem)button.NamingContainer;
+
+            HiddenField hf = (HiddenField)item.FindControl("HF_UserId");
+            int userId = Convert.ToInt32(hf.Value);
+
+            Classes.Users user = new Classes.Users();
+            user.ToggleManager(userId);
+
+            LoadUsers();
+        }
     }
 }

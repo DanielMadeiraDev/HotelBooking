@@ -46,13 +46,13 @@
 
                     <% } else { %>
 
-    <asp:HyperLink ID="HL_Login" runat="server"
-        NavigateUrl="login.aspx"
-        CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105">
-        Login
-    </asp:HyperLink>
+                        <asp:HyperLink ID="HL_Login" runat="server"
+                            NavigateUrl="login.aspx"
+                            CssClass="px-4 py-2 rounded-lg bg-white/20 backdrop-blur-sm border border-transparent hover:border-white transition-all duration-300 hover:scale-105">
+                            Login
+                        </asp:HyperLink>
 
-<% } %>
+                    <% } %>
                 </div>
             </div>
         </nav>
@@ -61,13 +61,13 @@
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
         </main>
 
-        <footer class="mb-0 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
-            <div class="max-w-7xl mx-auto px-6 text-center text-neutral-300 text-sm">
-                © <%: DateTime.Now.Year %> HotelBooking. All rights reserved.
-            </div>
-        </footer>
-
     </form>
+
+    <footer class="mb-0 bg-white/10 backdrop-blur-md border-t border-white/20 py-6">
+        <div class="max-w-7xl mx-auto px-6 text-center text-neutral-300 text-sm">
+            © <%: DateTime.Now.Year %> HotelBooking. All rights reserved.
+        </div>
+    </footer>
 
 </body>
 </html>

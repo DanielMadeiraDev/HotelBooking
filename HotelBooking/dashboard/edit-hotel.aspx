@@ -9,34 +9,34 @@
 
     <div class="mb-4">
     <label class="text-sm">Name</label>
-    <asp:TextBox ID="TB_Name" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Name" runat="server" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label class="text-sm">Manager Id</label>
-    <asp:TextBox ID="TB_ManagerId" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_ManagerId" runat="server" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label class="text-sm">Country</label>
-    <asp:TextBox ID="TB_Country" runat="server" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Country" runat="server" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label class="text-sm">Stars (1-5)</label>
-    <asp:TextBox ID="TB_Stars" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Stars" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-4">
     <label class="text-sm">Price per night (€)</label>
-    <asp:TextBox ID="TB_Price" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/10 border border-white/20"/>
+    <asp:TextBox ID="TB_Price" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
     <div class="mb-6">
         <label class="text-sm">Replace Image</label>
 
         <asp:FileUpload ID="FU_Image" runat="server"
-            CssClass="w-full p-2 rounded bg-white/10 border border-white/20"/>
+            CssClass="w-full p-2 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
 
         <p class="text-xs text-neutral-200 mt-1">
             Upload .png images (will overwrite current)

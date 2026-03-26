@@ -78,11 +78,12 @@ namespace HotelBooking.Classes
 
         public void updateUser()
         {
-            string sql = @"UPDATE Users SET name = @name WHERE id = @id";
+            string sql = @"UPDATE Users SET name = @name, email = @email WHERE id = @id";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
                 new SqlParameter() {ParameterName = "@name", SqlDbType = System.Data.SqlDbType.VarChar, Value = name},
+                new SqlParameter() {ParameterName = "@email", SqlDbType = System.Data.SqlDbType.VarChar, Value = email},
                 new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
             };
 
@@ -138,6 +139,32 @@ namespace HotelBooking.Classes
             } else
             {
                 type = 0;
+            }
+
+            string sql = "UPDATE Users SET type = @type WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() {ParameterName = "@type", SqlDbType = System.Data.SqlDbType.Int, Value = type},
+                new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
+        public void ToggleManager(int id)
+        {
+            int type = this.userType(id);
+
+            if (type == 1)
+            {
+                type = 2;
+            } else if (type == 2)
+            {
+                type = 1;
+            } else
+            {
+                return;
             }
 
             string sql = "UPDATE Users SET type = @type WHERE id = @id";

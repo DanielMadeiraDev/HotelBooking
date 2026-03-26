@@ -10,9 +10,6 @@ namespace HotelBooking
 {
     public partial class hotel : System.Web.UI.Page
     {
-        Classes.Database database;
-        Classes.Ratings rating;
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -76,6 +73,15 @@ namespace HotelBooking
             LB_Name.Text = hotel.name;
             LB_Country.Text = hotel.country;
             LB_Stars.Text = new string('★', hotel.stars);
+            LB_Price.Text = Convert.ToDecimal(hotel.price).ToString("F2") + "€/night";
+
+            if (hotel.rating > 0)
+            {
+                LB_Rating.Text = "Rating - " + String.Format("{0:0.0}", hotel.rating);
+            } else
+            {
+                LB_Rating.Text = "Rating - No Ratings Yet";
+            }
             
             IMG_Hotel.ImageUrl = hotel.imagePath;
 
