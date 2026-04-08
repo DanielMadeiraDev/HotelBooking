@@ -16,6 +16,7 @@ namespace HotelBooking.Classes
         public DateTime checkIn;
         public DateTime checkOut;
         public int numberOfGuests;
+        public string roomType;
         public decimal price;
 
         public Bookings()
@@ -25,7 +26,7 @@ namespace HotelBooking.Classes
 
         public DataTable GetBookingsByUser(int userId)
         {
-            string sql = @"SELECT b.id, h.name AS HotelName, h.imagePath, b.checkIn, b.checkOut, b.numberOfGuests, b.price FROM Bookings AS b INNER JOIN Hotels AS h ON b.hotelId = h.id WHERE b.userId = @userId ORDER BY b.checkIn DESC";
+            string sql = @"SELECT b.id, h.name AS HotelName, h.imagePath, b.checkIn, b.checkOut, b.numberOfGuests, b.price, b.roomType FROM Bookings AS b INNER JOIN Hotels AS h ON b.hotelId = h.id WHERE b.userId = @userId ORDER BY b.checkIn DESC";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
@@ -35,9 +36,21 @@ namespace HotelBooking.Classes
             return database.returnSql(sql, parameters);
         }
 
+        public DataTable GetBookingsByHotel(int hotelId)
+        {
+            string sql = @"SELECT b.id, b.checkIn, b.checkOut, b.price, b.roomType, u.name AS userName FROM Bookings b INNER JOIN Users u ON b.userId = u.id WHERE b.hotelId = @hotelId ORDER BY b.checkIn DESC";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@hotelId", SqlDbType = SqlDbType.Int, Value = hotelId }
+            };
+
+            return database.returnSql(sql, parameters);
+        }
+
         public void Create()
         {
-            string sql = @"INSERT INTO Bookings (userId, hotelId, checkIn, checkOut, numberOfGuests, price) VALUES(@userId, @hotelId, @checkIn, @checkOut, @guests, @price)";
+            string sql = @"INSERT INTO Bookings (userId, hotelId, checkIn, checkOut, numberOfGuests, price, roomType) VALUES(@userId, @hotelId, @checkIn, @checkOut, @guests, @price, @roomType)";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
@@ -46,7 +59,20 @@ namespace HotelBooking.Classes
                 new SqlParameter() {ParameterName = "@checkIn", SqlDbType = System.Data.SqlDbType.Date, Value = checkIn},
                 new SqlParameter() {ParameterName = "@checkOut", SqlDbType= System.Data.SqlDbType.Date, Value = checkOut},
                 new SqlParameter() {ParameterName = "@guests", SqlDbType = System.Data.SqlDbType.Int, Value = numberOfGuests},
-                new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Decimal, Value = price}
+                new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Decimal, Value = price},
+                new SqlParameter() {ParameterName = "@roomType", SqlDbType = System.Data.SqlDbType.VarChar, Value = roomType}
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
+        public void Delete(int bookingId)
+        {
+            string sql = "DELETE FROM Bookings WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@id", SqlDbType = SqlDbType.Int, Value = bookingId }
             };
 
             database.executeSql(sql, parameters);

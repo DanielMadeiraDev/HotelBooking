@@ -28,8 +28,39 @@
     </div>
 
     <div class="mb-4">
-    <label class="text-sm">Price per night (€)</label>
-    <asp:TextBox ID="TB_Price" runat="server" TextMode="Number" CssClass="w-full p-3 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
+        <label>Number of Single Rooms</label>
+        <asp:TextBox ID="TB_SingleRooms" runat="server" TextMode="Number"
+            CssClass="w-full p-3 rounded bg-white/20 border border-white/20 text-white"/>
+    </div>
+
+    <div class="mb-4">
+        <label>Single Price/night (€)</label>
+        <asp:TextBox ID="TB_SinglePrice" runat="server" TextMode="Number"
+            CssClass="w-full p-3 rounded bg-white/20 border border-white/20 text-white"/>
+    </div>
+
+    <div class="mb-4">
+        <label>Number of Double Rooms</label>
+        <asp:TextBox ID="TB_DoubleRooms" runat="server" TextMode="Number"
+            CssClass="w-full p-3 rounded bg-white/20 border border-white/20 text-white"/>
+    </div>
+
+    <div class="mb-4">
+        <label>Double Price/night (€)</label>
+        <asp:TextBox ID="TB_DoublePrice" runat="server" TextMode="Number"
+            CssClass="w-full p-3 rounded bg-white/20 border border-white/20 text-white"/>
+    </div>
+
+    <div class="mb-4">
+        <label>Number of Suite Rooms</label>
+        <asp:TextBox ID="TB_SuiteRooms" runat="server" TextMode="Number"
+            CssClass="w-full p-3 rounded bg-white/20 border border-white/20 text-white"/>
+    </div>
+
+    <div class="mb-4">
+        <label>Suite Price/night (€)</label>
+        <asp:TextBox ID="TB_SuitePrice" runat="server" TextMode="Number"
+            CssClass="w-full p-3 rounded bg-white/20 border border-white/20 text-white"/>
     </div>
 
     <div class="mb-6">

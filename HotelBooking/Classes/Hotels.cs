@@ -19,7 +19,14 @@ namespace HotelBooking.Classes
         public decimal rating;
         public string imagePath;
         public int active;
-        public decimal price;
+
+        public int singleRooms;
+        public int doubleRooms;
+        public int suiteRooms;
+
+        public decimal singlePrice;
+        public decimal doublePrice;
+        public decimal suitePrice;
 
         public Hotels()
         {
@@ -27,19 +34,17 @@ namespace HotelBooking.Classes
         }
         public bool GetHotel(int hotelId)
         {
-            string sql = "SELECT * FROM hotels WHERE id = @id";
+            string sql = "SELECT * FROM Hotels WHERE id = @id";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
-                new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = hotelId}
+                new SqlParameter("@id", hotelId)
             };
 
             DataTable data = database.returnSql(sql, parameters);
 
             if (data.Rows.Count == 0)
-            {
-                return false; 
-            }
+                return false;
 
             DataRow row = data.Rows[0];
 
@@ -51,15 +56,22 @@ namespace HotelBooking.Classes
             rating = Convert.ToDecimal(row["rating"]);
             imagePath = row["imagePath"].ToString();
             active = Convert.ToInt32(row["active"]);
-            price = Convert.ToDecimal(row["price"]);
+
+            singleRooms = Convert.ToInt32(row["singleRooms"]);
+            doubleRooms = Convert.ToInt32(row["doubleRooms"]);
+            suiteRooms = Convert.ToInt32(row["suiteRooms"]);
+
+            singlePrice = Convert.ToDecimal(row["singlePrice"]);
+            doublePrice = Convert.ToDecimal(row["doublePrice"]);
+            suitePrice = Convert.ToDecimal(row["suitePrice"]);
 
             return true;
         }
 
-        // to add the image you need to use the update method becase of the id
+        // to add the image we need to use the update method becase of the id
         public int Create()
         {
-            string sql = @"INSERT INTO Hotels (managerId, name, country, stars, price, imagePath) OUTPUT INSERTED.id VALUES (@managerId, @name, @country, @stars, @price, '')";
+            string sql = @"INSERT INTO Hotels (managerId, name, country, stars, singleRooms, singlePrice, doubleRooms, doublePrice, suiteRooms, suitePrice, imagePath) OUTPUT INSERTED.id VALUES (@managerId, @name, @country, @stars, @singleRooms, @singlePrice, @doubleRooms, @doublePrice, @suiteRooms, @suitePrice, '')";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
@@ -67,7 +79,12 @@ namespace HotelBooking.Classes
                 new SqlParameter() {ParameterName = "@name", SqlDbType = System.Data.SqlDbType.VarChar, Value = name},
                 new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = country},
                 new SqlParameter() {ParameterName = "@stars", SqlDbType = System.Data.SqlDbType.Int, Value = stars},
-                new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Money, Value = price}
+                new SqlParameter() {ParameterName = "@singleRooms", SqlDbType = System.Data.SqlDbType.Int, Value = singleRooms},
+                new SqlParameter() {ParameterName = "@singlePrice", SqlDbType = System.Data.SqlDbType.Money, Value = singlePrice},
+                new SqlParameter() {ParameterName = "@doubleRooms", SqlDbType = System.Data.SqlDbType.Int, Value = doubleRooms},
+                new SqlParameter() {ParameterName = "@doublePrice", SqlDbType = System.Data.SqlDbType.Money, Value = doublePrice},
+                new SqlParameter() {ParameterName = "@suiteRooms", SqlDbType = System.Data.SqlDbType.Int, Value = suiteRooms},
+                new SqlParameter() {ParameterName = "@suitePrice", SqlDbType = System.Data.SqlDbType.Money, Value = suitePrice}
             };
 
             return database.executeAndReturnSql(sql, parameters);
@@ -75,16 +92,21 @@ namespace HotelBooking.Classes
 
         public void Update()
         {
-            string sql = @"UPDATE Hotels SET name = @name, country = @country, stars = @stars, price = @price, imagePath = @imagePath WHERE id = @id";
+            string sql = @"UPDATE Hotels SET name = @name, country = @country, stars = @stars, imagePath = @imagePath,singleRooms = @singleRooms,doubleRooms = @doubleRooms,suiteRooms = @suiteRooms,singlePrice = @singlePrice,doublePrice = @doublePrice,suitePrice = @suitePriceWHERE id = @id";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
                 new SqlParameter() {ParameterName = "@name", SqlDbType = System.Data.SqlDbType.VarChar, Value = name},
                 new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = country},
-                new SqlParameter() {ParameterName = "@stars", SqlDbType = System.Data.SqlDbType.Int, Value = stars},
-                new SqlParameter() {ParameterName = "@price", SqlDbType = System.Data.SqlDbType.Money, Value = price},
-                new SqlParameter() {ParameterName = "@imagePath", SqlDbType = System.Data.SqlDbType.VarChar, Value = imagePath},
-                new SqlParameter() {ParameterName = "@id", SqlDbType = System.Data.SqlDbType.Int, Value = id}
+                new SqlParameter() { ParameterName = "@stars", SqlDbType = System.Data.SqlDbType.VarChar, Value = stars },
+                new SqlParameter() { ParameterName = "@imagePath", SqlDbType = System.Data.SqlDbType.VarChar, Value = imagePath },
+                new SqlParameter() { ParameterName = "@id", SqlDbType = System.Data.SqlDbType.VarChar, Value = id },
+                new SqlParameter() {ParameterName = "@singleRooms", SqlDbType = System.Data.SqlDbType.Int, Value = singleRooms},
+                new SqlParameter() {ParameterName = "@singlePrice", SqlDbType = System.Data.SqlDbType.Money, Value = singlePrice},
+                new SqlParameter() {ParameterName = "@doubleRooms", SqlDbType = System.Data.SqlDbType.Int, Value = doubleRooms},
+                new SqlParameter() {ParameterName = "@doublePrice", SqlDbType = System.Data.SqlDbType.Money, Value = doublePrice},
+                new SqlParameter() {ParameterName = "@suiteRooms", SqlDbType = System.Data.SqlDbType.Int, Value = suiteRooms},
+                new SqlParameter() {ParameterName = "@suitePrice", SqlDbType = System.Data.SqlDbType.Money, Value = suitePrice}
             };
 
             database.executeSql(sql, parameters);
@@ -103,13 +125,67 @@ namespace HotelBooking.Classes
             database.executeSql(sql, parameters);
         }
 
+        public void IncreaseRoom(int hotelId, string roomType)
+        {
+            string column = "";
+
+            if (roomType == "single")
+            {
+                column = "singleRooms";
+            }
+            else if (roomType == "double")
+            {
+                column = "doubleRooms";
+            }
+            else if (roomType == "suite")
+            {
+                column = "suiteRooms";
+            }
+
+            string sql = $"UPDATE Hotels SET {column} = {column} + 1 WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@id", SqlDbType = SqlDbType.Int, Value = hotelId }
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
+        public void DecreaseRoom(int hotelId, string roomType)
+        {
+            string column = "";
+
+            if (roomType == "single")
+            {
+                column = "singleRooms";
+            }
+            else if (roomType == "double")
+            {
+                column = "doubleRooms";
+            }
+            else if (roomType == "suite")
+            {
+                column = "suiteRooms";
+            }
+
+            string sql = $"UPDATE Hotels SET {column} = {column} - 1 WHERE id = @id";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter() { ParameterName = "@id", SqlDbType = SqlDbType.Int, Value = hotelId }
+            };
+
+            database.executeSql(sql, parameters);
+        }
+
         public DataTable SearchByCountry(string country)
         {
             string sql = "SELECT * FROM Hotels WHERE active = 1 AND country LIKE @country";
 
             List<SqlParameter> parameters = new List<SqlParameter>()
             {
-                new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = country}
+                new SqlParameter() {ParameterName = "@country", SqlDbType = System.Data.SqlDbType.VarChar, Value = "%" + country + "%"},
             };
 
             return database.returnSql(sql, parameters);
@@ -120,6 +196,49 @@ namespace HotelBooking.Classes
             string sql = "SELECT * FROM Hotels WHERE active = 1";
 
             return database.returnSql(sql);
+        }
+
+        public int GetAvailableRooms(int hotelId, string roomType, DateTime checkIn, DateTime checkOut)
+        {
+            int totalRooms = 0;
+
+            if (roomType == "single") totalRooms = singleRooms;
+            if (roomType == "double") totalRooms = doubleRooms;
+            if (roomType == "suite") totalRooms = suiteRooms;
+
+            string sql = @"SELECT COUNT(*) FROM Bookings WHERE hotelId = @hotelId AND roomType = @roomType AND NOT (checkOut <= @checkIn OR checkIn >= @checkOut)";
+
+            List<SqlParameter> parameters = new List<SqlParameter>()
+            {
+                new SqlParameter("@hotelId", hotelId),
+                new SqlParameter("@roomType", roomType),
+                new SqlParameter("@checkIn", checkIn),
+                new SqlParameter("@checkOut", checkOut)
+            };
+
+            int booked = Convert.ToInt32(database.returnSql(sql, parameters).Rows[0][0]);
+
+            return totalRooms - booked;
+        }
+
+        public decimal GetRoomPrice(string roomType)
+        {
+            if (roomType == "single") 
+            {
+                return singlePrice;
+            } 
+
+            if (roomType == "double")
+            {
+                return doublePrice;
+            }
+
+            if (roomType == "suite")
+            {
+                return suitePrice;
+            }
+
+            return 0;
         }
 
         public DataTable GetByManager(int managerId)

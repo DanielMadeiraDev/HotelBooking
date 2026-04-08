@@ -9,6 +9,7 @@ namespace HotelBooking.dashboard
 {
     public partial class create_hotel : System.Web.UI.Page
     {
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["id"] == null)
@@ -34,7 +35,12 @@ namespace HotelBooking.dashboard
             hotel.name = TB_Name.Text;
             hotel.country = TB_Country.Text;
             hotel.stars = Convert.ToInt32(TB_Stars.Text);
-            hotel.price = Convert.ToDecimal(TB_Price.Text);
+            hotel.singleRooms = Convert.ToInt32(TB_SingleRooms.Text);
+            hotel.doubleRooms = Convert.ToInt32(TB_DoubleRooms.Text);
+            hotel.suiteRooms = Convert.ToInt32(TB_SuiteRooms.Text);
+            hotel.singlePrice = Convert.ToDecimal(TB_SinglePrice.Text);
+            hotel.doublePrice = Convert.ToDecimal(TB_DoublePrice.Text);
+            hotel.suitePrice = Convert.ToDecimal(TB_SuitePrice.Text);
 
             int hotelId = hotel.Create();
 

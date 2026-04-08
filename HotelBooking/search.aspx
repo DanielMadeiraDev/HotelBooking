@@ -40,7 +40,7 @@
             </p>
 
             <p class="text-neutral-300 mb-2">
-                €<%# Convert.ToDecimal(Eval("price")).ToString("F2") %>/night
+                From <%# Convert.ToDecimal(Eval("singlePrice")).ToString("F2") %>€ / night
             </p>
 
             <p class="text-white mb-2">

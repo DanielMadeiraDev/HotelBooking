@@ -19,7 +19,14 @@ CREATE TABLE Hotels (
 	rating FLOAT NOT NULL CHECK(rating BETWEEN 0 AND 5) DEFAULT 0,
 	imagePath VARCHAR(200) NOT NULL,
 	active BIT NOT NULL DEFAULT 1,
-	price MONEY NOT NULL,
+
+	singleRooms INT NOT NULL DEFAULT 0,
+	singlePrice MONEY NOT NULL DEFAULT 0,
+	doubleRooms INT NOT NULL DEFAULT 0,
+	doublePrice MONEY NOT NULL DEFAULT 0,
+	suiteRooms INT NOT NULL DEFAULT 0,
+	suitePrice MONEY NOT NULL DEFAULT 0,
+
 
     FOREIGN KEY (managerId) REFERENCES Users(id)
 );
@@ -46,6 +53,8 @@ CREATE TABLE Bookings (
 	checkIn DATE NOT NULL,
 	checkOut DATE NOT NULL,
 	numberOfGuests INT NOT NULL,
+
+	roomType VARCHAR(100) NOT NULL,
 	price MONEY NOT NULL,
 
     FOREIGN KEY (userId) REFERENCES Users(id),

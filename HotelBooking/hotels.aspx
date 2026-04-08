@@ -36,7 +36,7 @@
             </p>
 
             <p class="text-sm mb-4">
-                <%# Convert.ToDecimal(Eval("price")).ToString("F2") %>€ / night
+                From <%# Convert.ToDecimal(Eval("singlePrice")).ToString("F2") %>€ / night
             </p>
 
             <a href='hotel.aspx?id=<%# Eval("id") %>'

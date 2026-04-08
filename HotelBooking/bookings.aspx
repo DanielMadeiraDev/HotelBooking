@@ -31,8 +31,12 @@
     Check-out: <%# Convert.ToDateTime(Eval("checkOut")).ToString("dd MMM yyyy") %>
     </p>
 
+    <p class="mt-4 text-xs text-neutral-300">
+        <%# (Convert.ToDateTime(Eval("checkOut")) - Convert.ToDateTime(Eval("checkIn"))).Days %> nights
+    </p>
+
     <p class="text-neutral-300 text-sm mb-3">
-    Guests: <%# Eval("numberOfGuests") %>
+        Room: <%# Eval("roomType") %>
     </p>
 
     <p class="text-green-400 font-semibold">

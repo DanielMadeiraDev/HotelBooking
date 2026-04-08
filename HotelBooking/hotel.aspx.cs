@@ -1,6 +1,7 @@
 ﻿using HotelBooking.Classes;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -73,7 +74,7 @@ namespace HotelBooking
             LB_Name.Text = hotel.name;
             LB_Country.Text = hotel.country;
             LB_Stars.Text = new string('★', hotel.stars);
-            LB_Price.Text = Convert.ToDecimal(hotel.price).ToString("F2") + "€/night";
+            LB_Price.Text = "From " + hotel.singlePrice.ToString("F2") + "€/night";
 
             if (hotel.rating > 0)
             {
@@ -134,30 +135,42 @@ namespace HotelBooking
                 LB_BookingMessage.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500";
                 LB_BookingMessage.Text = "Check-out date must be after Check-in";
                 LB_BookingMessage.Visible = true;
+                return;
+            }
 
+            string roomType = DDL_RoomType.SelectedValue;
+
+            Hotels hotel = new Hotels();
+            hotel.GetHotel(GetHotelId());
+
+            int available = hotel.GetAvailableRooms(GetHotelId(), roomType, checkIn, checkOut);
+
+            if (available <= 0)
+            {
+                LB_BookingMessage.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500";
+                LB_BookingMessage.Text = "No rooms available for selected dates";
+                LB_BookingMessage.Visible = true;
                 return;
             }
 
             int nights = (checkOut - checkIn).Days;
+            decimal pricePerNight = hotel.GetRoomPrice(roomType);
+            decimal totalPrice = pricePerNight * nights;
 
-            Classes.Hotels hotel = new Classes.Hotels();
-            hotel.GetHotel(GetHotelId());
-
-            decimal totalPrice = nights * hotel.price;
-
-            Classes.Bookings booking = new Classes.Bookings();
+            Bookings booking = new Bookings();
 
             booking.userId = Convert.ToInt32(Session["id"]);
             booking.hotelId = GetHotelId();
             booking.checkIn = checkIn;
             booking.checkOut = checkOut;
-            booking.numberOfGuests = Convert.ToInt32(TB_Guests.Text);
             booking.price = totalPrice;
+            booking.roomType = roomType;
 
             booking.Create();
+            hotel.DecreaseRoom(GetHotelId(), roomType);
 
             LB_BookingMessage.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-white/20 border border-white";
-            LB_BookingMessage.Text = "Successfully booked the hotel";
+            LB_BookingMessage.Text = "Successfully booked!";
             LB_BookingMessage.Visible = true;
         }
     }

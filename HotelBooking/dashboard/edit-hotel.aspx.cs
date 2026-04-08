@@ -60,7 +60,14 @@ namespace HotelBooking.dashboard
             TB_ManagerId.Text = hotel.managerId.ToString();
             TB_Country.Text = hotel.country;
             TB_Stars.Text = hotel.stars.ToString();
-            TB_Price.Text = hotel.price.ToString();
+
+            TB_SingleRooms.Text = hotel.singleRooms.ToString();
+            TB_DoubleRooms.Text = hotel.doubleRooms.ToString();
+            TB_SuiteRooms.Text = hotel.suiteRooms.ToString();
+
+            TB_SinglePrice.Text = hotel.singlePrice.ToString();
+            TB_DoublePrice.Text = hotel.doublePrice.ToString();
+            TB_SuitePrice.Text = hotel.suitePrice.ToString();
         }
 
         protected void BT_Save_Click(object sender, EventArgs e)
@@ -74,7 +81,12 @@ namespace HotelBooking.dashboard
             hotel.managerId = Convert.ToInt32(TB_ManagerId.Text);
             hotel.country = TB_Country.Text;
             hotel.stars = Convert.ToInt32(TB_Stars.Text);
-            hotel.price = Convert.ToDecimal(TB_Price.Text);
+            hotel.singleRooms = Convert.ToInt32(TB_SingleRooms.Text);
+            hotel.doubleRooms = Convert.ToInt32(TB_DoubleRooms.Text);
+            hotel.suiteRooms = Convert.ToInt32(TB_SuiteRooms.Text);
+            hotel.singlePrice = Convert.ToDecimal(TB_SinglePrice.Text);
+            hotel.doublePrice = Convert.ToDecimal(TB_DoublePrice.Text);
+            hotel.suitePrice = Convert.ToDecimal(TB_SuitePrice.Text);
             hotel.imagePath = "/Images/Hotels/" + hotelId + ".png";
 
             if (FU_Image.HasFile)

@@ -51,9 +51,13 @@
                         </div>
 
                         <div class="flex flex-col">
-                            <label class="text-sm text-neutral-300 mb-1">Guests</label>
-                            <asp:TextBox ID="TB_Guests" runat="server"
-                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
+                            <label class="text-sm text-neutral-300 mb-1">Room Type</label>
+                            <asp:DropDownList ID="DDL_RoomType" runat="server"
+                                CssClass="bg-white/20 border border-white/20 rounded-lg p-3 text-white">
+                                <asp:ListItem Value="single">Single</asp:ListItem>
+                                <asp:ListItem Value="double">Double</asp:ListItem>
+                                <asp:ListItem Value="suite">Suite</asp:ListItem>
+                            </asp:DropDownList>
                         </div>
 
                     </div>

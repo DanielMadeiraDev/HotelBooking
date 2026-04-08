@@ -51,13 +51,58 @@ namespace HotelBooking.dashboard
         protected global::System.Web.UI.WebControls.TextBox TB_Stars;
 
         /// <summary>
-        /// TB_Price control.
+        /// TB_SingleRooms control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TB_Price;
+        protected global::System.Web.UI.WebControls.TextBox TB_SingleRooms;
+
+        /// <summary>
+        /// TB_SinglePrice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_SinglePrice;
+
+        /// <summary>
+        /// TB_DoubleRooms control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_DoubleRooms;
+
+        /// <summary>
+        /// TB_DoublePrice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_DoublePrice;
+
+        /// <summary>
+        /// TB_SuiteRooms control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_SuiteRooms;
+
+        /// <summary>
+        /// TB_SuitePrice control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox TB_SuitePrice;
 
         /// <summary>
         /// FU_Image control.

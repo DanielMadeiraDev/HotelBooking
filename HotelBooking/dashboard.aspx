@@ -71,6 +71,11 @@
     Edit Hotel
     </a>
 
+    <a href='/dashboard/hotel-bookings.aspx?id=<%# Eval("id") %>'
+       class="ml-2 px-4 py-2 bg-white/20 rounded-lg hover:border-white border border-transparent">
+        View Bookings
+    </a>
+
     </div>
 
     </ItemTemplate>

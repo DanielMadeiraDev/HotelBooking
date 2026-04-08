@@ -86,7 +86,7 @@
                         </p>
 
                         <p class="text-white mb-2">
-                            <%# Convert.ToDecimal(Eval("price")).ToString("F2") %>€/night
+                            From: <%# Convert.ToDecimal(Eval("singlePrice")).ToString("F2") %>€/night
                         </p>
 
                         <asp:Button ID="BT_View" runat="server"

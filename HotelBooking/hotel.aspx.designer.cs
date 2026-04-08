@@ -87,13 +87,13 @@ namespace HotelBooking
         protected global::System.Web.UI.WebControls.TextBox TB_CheckOut;
 
         /// <summary>
-        /// TB_Guests control.
+        /// DDL_RoomType control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox TB_Guests;
+        protected global::System.Web.UI.WebControls.DropDownList DDL_RoomType;
 
         /// <summary>
         /// BT_Book control.
