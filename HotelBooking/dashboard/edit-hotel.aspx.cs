@@ -29,8 +29,6 @@ namespace HotelBooking.dashboard
                 Response.Redirect("/index.aspx");
                 return;
             }
-
-            LB_Message.Visible = false;
         }
 
         private int GetHotelId()
@@ -72,9 +70,81 @@ namespace HotelBooking.dashboard
 
         protected void BT_Save_Click(object sender, EventArgs e)
         {
-            Classes.Hotels hotel = new Classes.Hotels();
+            LB_Error.Text = "";
+            LB_Error.CssClass = "block w-full mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500 text-center";
+
+            int managerId, stars, singleRooms, doubleRooms, suiteRooms;
+            decimal singlePrice, doublePrice, suitePrice;
+
+            if (string.IsNullOrWhiteSpace(TB_Name.Text))
+            {
+                LB_Error.Text = "Name is required.";
+                return;
+            }
+
+            if (!int.TryParse(TB_ManagerId.Text, out managerId))
+            {
+                LB_Error.Text = "Invalid Manager ID.";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(TB_Country.Text))
+            {
+                LB_Error.Text = "Country is required.";
+                return;
+            }
+
+            if (!int.TryParse(TB_Stars.Text, out stars) || stars < 1 || stars > 5)
+            {
+                LB_Error.Text = "Stars must be between 1 and 5.";
+                return;
+            }
+
+            if (!int.TryParse(TB_SingleRooms.Text, out singleRooms) || singleRooms < 0)
+            {
+                LB_Error.Text = "Invalid number of single rooms.";
+                return;
+            }
+
+            if (!int.TryParse(TB_DoubleRooms.Text, out doubleRooms) || doubleRooms < 0)
+            {
+                LB_Error.Text = "Invalid number of double rooms.";
+                return;
+            }
+
+            if (!int.TryParse(TB_SuiteRooms.Text, out suiteRooms) || suiteRooms < 0)
+            {
+                LB_Error.Text = "Invalid number of suites.";
+                return;
+            }
+
+            if (singleRooms == 0 && doubleRooms == 0 && suiteRooms == 0)
+            {
+                LB_Error.Text = "Hotel must have at least one room.";
+                return;
+            }
+
+            if (!decimal.TryParse(TB_SinglePrice.Text, out singlePrice) || singlePrice < 0)
+            {
+                LB_Error.Text = "Invalid single room price.";
+                return;
+            }
+
+            if (!decimal.TryParse(TB_DoublePrice.Text, out doublePrice) || doublePrice < 0)
+            {
+                LB_Error.Text = "Invalid double room price.";
+                return;
+            }
+
+            if (!decimal.TryParse(TB_SuitePrice.Text, out suitePrice) || suitePrice < 0)
+            {
+                LB_Error.Text = "Invalid suite price.";
+                return;
+            }
 
             int hotelId = GetHotelId();
+
+            Classes.Hotels hotel = new Classes.Hotels();
 
             hotel.id = hotelId;
             hotel.name = TB_Name.Text;
@@ -91,17 +161,16 @@ namespace HotelBooking.dashboard
 
             if (FU_Image.HasFile)
             {
+                if (!FU_Image.FileName.ToLower().EndsWith(".png"))
+                {
+                    LB_Error.Text = "Only .png images allowed.";
+                    return;
+                }
+
                 string folder = Server.MapPath("~/Images/Hotels/");
-                string folderPath = folder + hotelId + ".png";
+                string path = folder + hotelId + ".png";
 
-                FU_Image.SaveAs(folderPath);
-            }
-
-            if (!FU_Image.FileName.EndsWith(".png"))
-            {
-                LB_Message.Visible = true;
-                LB_Message.Text = "Only .png images allowed.";
-                return;
+                FU_Image.SaveAs(path);
             }
 
             hotel.Update();

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -29,23 +30,103 @@ namespace HotelBooking.dashboard
 
         protected void BT_Create_Click(object sender, EventArgs e)
         {
+            LB_Error.Text = "";
+            LB_Error.CssClass = "block mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500";
+
+            int managerId, stars, singleRooms, doubleRooms, suiteRooms;
+            decimal singlePrice, doublePrice, suitePrice;
+
+            if (string.IsNullOrWhiteSpace(TB_Name.Text))
+            {
+                LB_Error.Text = "Name is required";
+                return;
+            }
+
+            if (!int.TryParse(TB_ManagerId.Text, out managerId))
+            {
+                LB_Error.Text = "Invalid Manager ID";
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(TB_Country.Text))
+            {
+                LB_Error.Text = "Country is required";
+                return;
+            }
+
+            if (!int.TryParse(TB_Stars.Text, out stars) || stars < 1 || stars > 5)
+            {
+                LB_Error.Text = "Stars must be between 1 and 5";
+                return;
+            }
+
+            if (!int.TryParse(TB_SingleRooms.Text, out singleRooms) || singleRooms < 0)
+            {
+                LB_Error.Text = "Invalid number of single rooms";
+                return;
+            }
+
+            if (!int.TryParse(TB_DoubleRooms.Text, out doubleRooms) || doubleRooms < 0)
+            {
+                LB_Error.Text = "Invalid number of double rooms";
+                return;
+            }
+
+            if (!int.TryParse(TB_SuiteRooms.Text, out suiteRooms) || suiteRooms < 0)
+            {
+                LB_Error.Text = "Invalid number of suites";
+                return;
+            }
+
+            if (!decimal.TryParse(TB_SinglePrice.Text, out singlePrice) || singlePrice < 0)
+            {
+                LB_Error.Text = "Invalid single room price";
+                return;
+            }
+
+            if (!decimal.TryParse(TB_DoublePrice.Text, out doublePrice) || doublePrice < 0)
+            {
+                LB_Error.Text = "Invalid double room price";
+                return;
+            }
+
+            if (!decimal.TryParse(TB_SuitePrice.Text, out suitePrice) || suitePrice < 0)
+            {
+                LB_Error.Text = "Invalid suite price";
+                return;
+            }
+
+            if (singleRooms + doubleRooms + suiteRooms == 0)
+            {
+                LB_Error.Text = "Hotel must have at least one room";
+                return;
+            }
+
             Classes.Hotels hotel = new Classes.Hotels();
 
-            hotel.managerId = Convert.ToInt32(TB_ManagerId.Text);
+            hotel.managerId = managerId;
             hotel.name = TB_Name.Text;
             hotel.country = TB_Country.Text;
-            hotel.stars = Convert.ToInt32(TB_Stars.Text);
-            hotel.singleRooms = Convert.ToInt32(TB_SingleRooms.Text);
-            hotel.doubleRooms = Convert.ToInt32(TB_DoubleRooms.Text);
-            hotel.suiteRooms = Convert.ToInt32(TB_SuiteRooms.Text);
-            hotel.singlePrice = Convert.ToDecimal(TB_SinglePrice.Text);
-            hotel.doublePrice = Convert.ToDecimal(TB_DoublePrice.Text);
-            hotel.suitePrice = Convert.ToDecimal(TB_SuitePrice.Text);
+            hotel.stars = stars;
+            hotel.singleRooms = singleRooms;
+            hotel.doubleRooms = doubleRooms;
+            hotel.suiteRooms = suiteRooms;
+            hotel.singlePrice = singlePrice;
+            hotel.doublePrice = doublePrice;
+            hotel.suitePrice = suitePrice;
 
             int hotelId = hotel.Create();
 
             if (FU_Image.HasFile)
             {
+                string extension = System.IO.Path.GetExtension(FU_Image.FileName).ToLower();
+
+                if (extension != ".png")
+                {
+                    LB_Error.Text = "Only PNG images are allowed";
+                    return;
+                }
+
                 string folder = Server.MapPath("~/Images/hotels/");
                 string path = folder + hotelId + ".png";
 

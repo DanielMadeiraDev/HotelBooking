@@ -23,7 +23,7 @@ namespace HotelBooking
         {
             Database database = new Database();
 
-            string sql = "SELECT TOP 6 * FROM Hotels ORDER BY Stars DESC";
+            string sql = "SELECT TOP 6 * FROM Hotels ORDER BY Rating DESC";
 
             DataTable data = database.returnSql(sql);
 

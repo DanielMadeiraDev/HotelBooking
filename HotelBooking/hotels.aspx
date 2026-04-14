@@ -31,8 +31,10 @@
             <%# new string('★', Convert.ToInt32(Eval("stars"))) %>
             </p>
 
-            <p class="text-neutral-300 mb-2">
-                Rating - <%# Eval("rating") %>
+            <p class="text-neutral-300 mb-4">
+                Rating - <%# Convert.ToDecimal(Eval("rating")) == 0 
+                    ? "No Ratings Yet" 
+                    : String.Format("{0:0.0}", Eval("rating")) %>
             </p>
 
             <p class="text-sm mb-4">

@@ -71,6 +71,8 @@
     CssClass="w-full p-2 rounded bg-white/20 border border-white/20 rounded-lg p-3 text-white placeholder-neutral-300 focus:outline-none focus:ring-2 focus:ring-white"/>
     </div>
 
+    <asp:Label ID="LB_Error" runat="server"></asp:Label>
+
     <asp:Button ID="BT_Create" runat="server" Text="Create Hotel"
     OnClick="BT_Create_Click"
     CssClass="w-full bg-white/30 p-6 mt-6 rounded-xl border border-white/10 hover:scale-105 cursor-pointer transition"/>

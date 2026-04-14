@@ -74,7 +74,7 @@
         </p>
     </div>
 
-    <asp:Label ID="LB_Message" runat="server" CssClass="block w-full mt-3 px-6 py-3 rounded-lg bg-red-500/20 border border-red-500 text-center"></asp:Label>
+    <asp:Label ID="LB_Error" runat="server"></asp:Label>
 
     <asp:Button ID="BT_Save" runat="server" Text="Save Changes"
     OnClick="BT_Save_Click"

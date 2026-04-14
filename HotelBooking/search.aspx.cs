@@ -57,8 +57,13 @@ namespace HotelBooking
 
             foreach (DataRow row in data.Rows)
             {
-                decimal pricePerNight = Convert.ToDecimal(row["price"]);
-                row["totalPrice"] = pricePerNight * nights;
+                decimal single = Convert.ToDecimal(row["singlePrice"]);
+                decimal dbl = Convert.ToDecimal(row["doublePrice"]);
+                decimal suite = Convert.ToDecimal(row["suitePrice"]);
+
+                decimal cheapest = Math.Min(single, Math.Min(dbl, suite));
+
+                row["totalPrice"] = cheapest * nights;
             }
 
             RP_Results.DataSource = data;
